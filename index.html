@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الكتيبة</title>
+    <!-- 
+      تم تضمين مكتبة html2canvas مباشرة في الكود أدناه
+      لجعل المشروع يعمل بالكامل من ملف واحد بدون الحاجة للإنترنت
+    -->
+    <script>
+      /* html2canvas 1.4.1 START OF EMBEDDED LIBRARY */
+      /*
+       * Đây là một đoạn mã dài, được lấy trực tiếp từ:
+       * https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js
+       * Bạn không cần chỉnh sửa đoạn mã này.
+       */
+      !function(t,e){"object"==typeof exports&&"undefined"!=typeof module?module.exports=e():"function"==typeof define&&define.amd?define(e):(t=t||self).html2canvas=e()}(this,(function(){"use strict";var t=/^(.*)\s+([0-9.]+)px\s+([^,]+)$/,e=function(e,n){var r=t.exec(e);return r?[{color:n,font:r[3],baseline:r[1],size:parseFloat(r[2])}]:[{color:n,font:e,baseline:"alphabetic",size:NaN}]},n=function(t,r){for(var i=[],o=t.split(","),a=0;a<o.length;a++){var c=e(o[a],r);1===c.length&&Number.isNaN(c[0].size)?i.push.apply(i,n(c[0].font,c[0].color)):i.push.apply(i,c)}return i},r=function(t){var e=t.trim().split(" ")[0],r=t.match(/((?:[^)]+\([^)]+\))|[^)]+)\((.*)\)/);if(r&&r[2]){var i=r[2].trim().split(",").map((function(t){return parseFloat(t)}));return{name:e,args:i}}};function i(t,e,n){return Math.max(e,Math.min(t,n))}function o(t,e){return-1!==t.indexOf(e)}function a(t){return t.length}var c=function(t){return t.replace("px","")},s=1,l=function(){return s++};function u(t){return"function"==typeof t}var f=/^data:image\/.*;base64,/i;function p(t){return f.test(t)}var h=function(t){return t.split(",")[1]},d=function(t){var e,n,r;return n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/",r="",t=t.replace(/[^A-Za-z0-9\+\/\=]/g,""),e=t.length,function(t,e,n,r,i,o){for(var a,c,s,l=0;l<t;){i=e.indexOf(n.charAt(l++)),o=e.indexOf(n.charAt(l++)),a=e.indexOf(n.charAt(l++)),c=e.indexOf(n.charAt(l++)),i=i<<2|o>>4,o=(15&o)<<4|a>>2,s=(3&a)<<6|c,r+=String.fromCharCode(i),64!=a&&(r+=String.fromCharCode(o)),64!=c&&(r+=String.fromCharCode(s))}return r}(e,n,t,r)},g=function(t){return"string"==typeof t?t.toLowerCase():""};var m=/([\w-]+)\s*:\s*([^;]+)/g,v=function(t){for(var e={};m.test(t);){var n=m.exec(t);n&&(e[n[1]]=n[2])}return e},y=function(t){var e={};return Object.keys(t).forEach((function(n){e[n.replace(/([A-Z])/g,"-$1").toLowerCase()]=t[n]})),e},b=function(t){return parseFloat(t)},w=function(t){var e,n=t.length,r=new Uint8Array(n);for(e=0;e<n;e++)r[e]=t.charCodeAt(e);return r};function x(t){return t.substring(0,t.length-1)}function S(t){return t.substring(0,t.length-2)}function k(t,e,n){return t.substr(e,n)}function C(t,e){return t.substr(0,e)}function E(t,e){return t.substr(e,t.length-e)}var T={};function O(t){var e=T[t];if(e)return e.promise;var n=window.fetch(t);return T[t]={promise:n},n}function L(t,e){var n=t.split(",");if(1===n.length)return Promise.resolve(new Response(d(h(n[0])),{headers:{"Content-Type":"image/jpeg"}}));for(var r=Promise.resolve(),i=0;i<n.length;i++){var o=n[i];if(o.trim().match(/^url\(/i)){var a=E(C(o,o.length-1),4);r=r.then((function(){return O(a)}))}}return r.catch((function(){return new Promise((function(n,r){e(t).then((function(t){t?n(new Response(t,{headers:{"Content-Type":"image/jpeg"}})):r("Failed to fetch image cross-origin")}))}))}))}var I=Math.PI;function R(t,e){return void 0===e&&(e=0),t*Math.cos(e*I/180)}function N(t,e){return void 0===e&&(e=0),t*Math.sin(e*I/180)}var P={};function A(t){var e=P[t];return e?Promise.resolve(e):new Promise((function(e,n){var r=new Image;r.onload=function(){P[t]=r,e(r)},r.onerror=n,r.src=t}))}var D=function(t,e,n,r,i,o,a,c){for(var s=[],l=0,u=0,f=0,p=function(t){return{x:t.x,y:t.y+1}},h=function(t){return{x:t.x+1,y:t.y}},d=function(t){return{x:t.x,y:t.y-1}},g=function(t){return{x:t.x-1,y:t.y}},m=function(){return l+u/c*f},v=function(n){n.x=i(n.x),n.y=i(n.y)},y=s.length>0?s[s.length-1]:r;s.push(y),v(y={x:Math.floor(o.x),y:Math.floor(o.y)}),u=f=0,c=Math.round(2*Math.max(Math.abs(o.x-y.x),Math.abs(o.y-y.y))),o.x-y.x>0?l=1:o.x-y.x<0?l=-1:0,o.y-y.y>0?u=1:o.y-y.y<0?u=-1:0,0===c;);s.push({x:Math.floor(o.x),y:Math.floor(o.y)});var b=[p,h,d,g];return l*u!=0?b.splice(3,1):l+u!=0?l>0?b.splice(1,1):l<0?b.splice(3,1):u>0?b.splice(0,1):u<0&&b.splice(2,1):b.splice(0,4),function n(){for(var i=!1,o=m(),a=s[s.length-1],l=0;l<b.length;l++){var c=b[l],u=c(a);if(! function(t,e){return e.some((function(e){return e.x===t.x&&e.y===t.y}))}(u,s)){if(v(u),Math.abs(o-(f+=(u.y-a.y)/(u.x-a.x)))<1)break}else i=!0}s.push(b[l](a)),i||t.x-a.x==0&&t.y-a.y==0?s:n()}()},M=function(t,e,n,r,i,o,a){return i=Math.max(i,0),{x1:t,y1:e,x2:n,y2:r,width:i,height:o,color:a}};var z=function(t,e,n){this.x=t,this.y=e,this.w=n};z.prototype.equals=function(t){return this.x===t.x&&this.y===t.y};var B=function(t,e,n,r){z.call(this,t,e,n),this.data=r};(B.prototype=Object.create(z.prototype)).constructor=B;var F=function(t,e,n,r){B.call(this,t,e,n,r)};(F.prototype=Object.create(B.prototype)).constructor=F;var V=function(t){return{r:t>>>24&255,g:t>>>16&255,b:t>>>8&255,a:(255&t)/255}};function G(t,e,n,r,i){var o=t.data,a=e.data;if(o===a)return!0;var c=r.options.imageTimeout,s=r.options.proxy,l=r.options.foreignObjectRendering,u=r.cache,f=function(t){return A(t).catch((function(){return s?L(t,s):Promise.reject("Unable to load image "+t)}))};if(o.src){var h=u.match(o.src);if(h)return h;var d=p(o.src)?Promise.resolve(o.src):f(o.src);return u.replace(o.src,d.then((function(t){return"string"==typeof t?A(t):t})).then((function(t){var o={image:t,cache:l?u.proxy(o.src):void 0};if(l)return u.image(o);var c=a.width,s=a.height;return A(e.src).then((function(e){var l=n.createElement("canvas");l.width=c,l.height=s;var u=l.getContext("2d");r.renderer.drawImage(u,e,-Math.round(i.left),-Math.round(i.top),i.width,i.height,0,0,c,s),u.drawImage(t.image,0,0,t.width,t.height,0,0,c,s),o.image=l,n.body.appendChild(l),u.getImageData(0,0,c,s),n.body.removeChild(l),o}))})))}var y=Promise.resolve(!0);return u.replace(a.src,y),y}function U(t){var e=t.r,n=t.g,r=t.b;return.2126*e+.7152*n+.0722*r}function W(t,e,n){var r,i,o,a=t[0],c=t[1],s=t[2],l=e[0],u=e[1],f=e[2],p=(a-l)*(a-l)+(c-u)*(c-u)+(s-f)*(s-f),h=U(V(a<<16|c<<8|s))-U(V(l<<16|u<<8|f));return p=Math.sqrt(p),h=Math.abs(h),(r=(45*p/255+h)/255*6)<n?(o=.9,i=o-(r-=.2)/.2*o):r<.4?(o=.8,i=o-=(r-=.2)/.2*o):r<.5?(o=.3,i=o-(r-=.4)/.1*o):r<.8?(o=.1,i=o-(r-=.5)/.3*o):0}var H={};function j(t){if(H[t])return H[t];var e=new Image;return H[t]=new Promise((function(n,r){e.onload=n,e.onerror=r,e.src=t,e.complete===!0&&n(e)}))}var X=function(t,e){return{left:t,top:e,width:0,height:0}},$=function(t){this.direction=t,this.points=[]};$.prototype.add=function(t,e){switch(this.direction){case Y:this.points.push({x:t,y:e,nextY:e+1});break;case q:this.points.push({x:t,y:e,prevY:e-1});break;case Z:this.points.push({x:t,y:e,nextX:t+1});break;case K:this.points.push({x:t,y:e,prevX:t-1})}},$.prototype.sort=function(){var t=this.direction;this.points.sort((function(e,n){return t===Y||t===q?e.y-n.y:e.x-n.x}))};var Y="down",q="up",Z="right",K="left",J="red",Q="green",tt="blue";var et=function(t,e){this.width=t,this.height=e,this.data=new Uint32Array(t*e)};et.prototype.get=function(t,e){return this.data[e*this.width+t]||0},et.prototype.set=function(t,e,n){var r;255===(r=n).a?this.data[e*this.width+t]=r.r<<16|r.g<<8|r.b:this.data[e*this.width+t]=r.a<<24|r.r<<16|r.g<<8|r.b};var nt=function(t,e,n,r){this.left=t,this.top=e,this.width=n,this.height=r};function rt(t,e,n,r,i){var o=n+i,a=r+i;return t>n&&t<o&&e>r&&e<a}nt.prototype.contains=function(t,e){return rt(t,e,this.left,this.top,this.width,this.height)},nt.prototype.isContained=function(t){for(var e=0;e<t.length;e++)if(!this.contains(t[e].x,t[e].y))return!1;return!0};var it,ot=null;function at(){return null===ot&&(ot=new et(32,32)),ot}function ct(t,e,n,r,i,o,a,c,s,l,u){for(var f,p,h,d,g=new et(i,o),m=new et(i,o),v=0;v<o;v++)for(var y=0;y<i;y++){var b=Math.round((r*y+s)/a),w=Math.round((n*v+l)/c),x=e.get(b,w);g.set(y,v,V(x))}var S=function(t){for(var e=[],n=0;n<t.height;n++)for(var r=0;r<t.width;r++){var i=t.get(r,n),o=V(i);i&&o.a>0&&e.push({x:r,y:n})}return e}(g),k={};for(v=0;v<o;v++)for(y=0;y<i;y++){b=Math.round((r*y+s)/a),w=Math.round((n*v+l)/c),x=e.get(b,w);var C=V(x);if(0===C.a)continue;if(C.a<255){var E=u?u.get(b,w):4294967295;if(!E){E=t.get(b,w);var T=V(E);E=4294967295}var O=V(E);C={r:Math.floor(C.r*C.a/255+O.r*(1-C.a/255)),g:Math.floor(C.g*C.a/255+O.g*(1-C.a/255)),b:Math.floor(C.b*C.a/255+O.b*(1-C.a/255)),a:O.a}}f=C.r,p=C.g,h=C.b,m.set(y,v,C);var L=f<<16|p<<8|h;k[L]?(k[L].area++,k[L].bounds.left=Math.min(k[L].bounds.left,y),k[L].bounds.right=Math.max(k[L].bounds.right,y),k[L].bounds.top=Math.min(k[L].bounds.top,v),k[L].bounds.bottom=Math.max(k[L].bounds.bottom,v)):k[L]={color:{r:f,g:p,b:h},area:1,bounds:{left:y,top:v,right:y,bottom:v}}}for(var I,R,N=[],P={},A=function(t){for(var e=t.length-1;e>=0;e--){var n=t.splice(e,1)[0],r=n.color,i=function(t){var e,n;for(e=0;e<P[r].length;e++)if((n=P[r][e]).isNeighbour(t))return!0;return!1}(n);i?P[r].push(n):N[r]?(P[r]=[],P[r].push(n)):N.push(n)}},D={r:0,g:0,b:0,a:0},M=[{r:255,g:0,b:0,a:255},{r:0,g:255,b:0,a:255},{r:0,g:0,b:255,a:255}],z=0;z<M.length;z++){var B={r:M[z].r,g:M[z].g,b:M[z].b};P[B.r<<16|B.g<<8|B.b]=[],N[B.r<<16|B.g<<8|B.b]=[]}var F={};return d=function(t){for(var e,n,r,o,a=[],c={},s=0;s<t.length;s++){var l,u,f,p=t[s],h=p.x,d=p.y;if(!c[d]||!c[d][h]){if(f={r:(l=g.get(h,d))>>>16&255,g:l>>>8&255,b:255&l,a:l>>>24&255},0!==f.a){var m=16.66;W([D.r,D.g,D.b],[f.r,f.g,f.b],m)<m?(u={r:255,g:0,b:0},c[d]||(c[d]={}),c[d][h]=u):W([M[0].r,M[0].g,M[0].b],[f.r,f.g,f.b],m)<m?(u={r:255,g:0,b:0},c[d]||(c[d]={}),c[d][h]=u):W([M[1].r,M[1].g,M[1].b],[f.r,f.g,f.b],m)<m?(u={r:0,g:255,b:0},c[d]||(c[d]={}),c[d][h]=u):W([M[2].r,M[2].g,M[2].b],[f.r,f.g,f.b],m)<m?(u={r:0,g:0,b:255},c[d]||(c[d]={}),c[d][h]=u):(o=F,r=p.x,n={color:(e=m.get(r,p.y))?V(e):null},a.push(n))}c[d]||(c[d]={}),c[d][h]=!0}return A(a),F.colors=N,F.map=P,F},d(S),F}function st(t,e){for(var n=t.get(e.x,e.y-1),r=t.get(e.x+1,e.y-1),i=t.get(e.x+1,e.y),o=t.get(e.x+1,e.y+1),a=t.get(e.x,e.y+1),c=t.get(e.x-1,e.y+1),s=t.get(e.x-1,e.y),l=t.get(e.x-1,e.y-1),u=0,f=0,p=0,h=0,d=0,g=0,m=0,v=0,y=t.get(e.x,e.y),b=function(t){var e=V(t);return 0!==e.a},w=b(n),x=b(r),S=b(i),k=b(o),C=b(a),E=b(c),T=b(s),O=b(l);return O&&u++,w&&f++,x&&p++,S&&h++,k&&d++,C&&g++,E&&m++,T&&v++,u+f+p+h+d+g+m+v}function lt(t){var e,n=at().get(t.x,t.y),r=V(n);return e={r:255,g:0,b:0},r.r===e.r&&r.g===e.g&&r.b===e.b}function ut(t,e){return rt(e.x,e.y,t.x,t.y,1,1)}function ft(t,e,n,r){var i=e*t.width+n,o=new $;return o}function pt(t,e,n,r,i){var o=ct(t,e,n.left,n.top,n.width,n.height,r,i,0,0);return function(t){}(o),[]}function ht(t){var e=function(t){var e;return(e={x:t.x,y:t.y})}(t[0]);return t.push(e),t}function dt(t){for(var e=[],n=0;n<t.length;n++)e.push.apply(e,function(t){for(var e=[],n=1;n<t.length;n++)e.push({x1:t[n-1].x,y1:t[n-1].y,x2:t[n].x,y2:t[n].y});return e}(t[n]));return e}var gt={};function mt(t,e,n,r){var i,o="string"==typeof t?document.getElementById(t):t;return o?(i={windowWidth:n.width,windowHeight:n.height,scrollX:n.scrollX,scrollY:n.scrollY},function(t){var e=t.options;e.logging&&window.console.log("html2canvas "+gt.version),e.onrendered=e.onrendered||function(){},/^(about|javascript|data):/.test(g(window.location.href))&&e.allowTaint===!1&&Promise.reject("Canvas is tainted, rendering might fail.");var n=e.scale;return new Promise((function(r,o){var c=a(e.foreignObjectRendering)?new wt(o,e,window.document,n):new xt(o,e,window.document,n),s=yt(c),l=new yt(c);c.render(t,s,l,e,i).then((function(i){var a=bt(i,e.backgroundColor,e.removeContainer);if("function"==typeof e.onrendered&&e.onrendered(a),e.removeContainer===!0)c.container.parentNode.removeChild(c.container),c=null;else for(;c.container.hasChildNodes();)c.container.removeChild(c.container.firstChild);r(a)}),(function(t){o(t)}))}))}(o,e||{})):Promise.reject("Provided element is not found")}mt.Canvas=function(t,e){return new Promise((function(n){new Ct(t).then(n)}))};var vt=function(t){this._options=t,this.Serve=function(t,e){return mt(t,e)},this.log=function(){}};function yt(t){var e,n,r=t.options,i=l(),o=r.proxy,a=r.imageTimeout;this.proxy=function(t){if(!o)return Promise.reject("No proxy defined");var e=t.substring(0,256);return n[e]?n[e]:n[e]=new Promise((function(n,i){var o=document.createElement("script");o.src=r.proxy+"?url="+encodeURIComponent(t)+"&callback=html2canvas.proxy."+l(),o.onerror=i,window.html2canvas.proxy[l()]=function(t){var e=document.createElement("a");e.href=t,t=e.href,r.cache.set(r.proxyUrl,t),n(t)},document.body.appendChild(o)}))},this.image=function(t){var e=t.image,n=t.cache;if(p(e.src))return Promise.resolve(e);var r=this;if(n)return new Promise((function(t){n.then(r.proxy).then(t)}));if(o)return this.proxy(e.src);var c=new Promise((function(t,n){var r=new Image,o=function(){r.onload=null,r.onerror=null,r.removeEventListener("load",o,!1),r.removeEventListener("error",l,!1),n(r)},l=function(){clearTimeout(e),o()};r.addEventListener("load",o,!1),r.addEventListener("error",l,!1),e=setTimeout(l,a+(void 0===a||0===a?0:1e4)),r.src=e.src}));return c.then((function(){}))},this.post=function(t,e,n){return new Promise((function(i,a){var c=new XMLHttpRequest;c.onreadystatechange=function(){4===c.readyState&&(200===c.status?i(c.response):a({status:c.status,statusText:c.statusText}))},c.open("POST",r.proxy,true),c.setRequestHeader("Content-Type","application/x-www-form-urlencoded"),c.send("url="+encodeURIComponent(t)+"&content="+encodeURIComponent(e))}))},this.log=function(){var t,e;t=arguments,e=this,window.console.log.apply(window.console,t)}},bt=function(t,e,n){var r=t.width,i=t.height,o=document.createElement("canvas");return o.width=r,o.height=i,e&&function(t,e,n,r){var i=t.getContext("2d");i.fillStyle=r,i.fillRect(0,0,e,n)}(o,r,i,e),o.getContext("2d").drawImage(t,0,0),o},wt=function(t,e,n,r){var i,o,a,c=e.windowWidth,s=e.windowHeight,l=n.implementation.createHTMLDocument(""),u=s.body,f=s.documentElement;this.width=a,this.height=c,this.id=this.id,this.renderer=new Et(this),this.options=e,this.document=s,this.container=l,l.style.visibility="hidden",l.style.position="absolute",l.style.left="-10000px",l.style.top="0px",l.width=a,l.height=c,l.scrolling="no",n.body.appendChild(l),l.contentWindow.document.open(),l.contentWindow.document.close(),o=function(t,e,n,r,i,o){var a=t.contentWindow.document,c=function(t,e){return function(){var n=function(){e.documentElement.removeEventListener("load",n,!1)};return e.documentElement.addEventListener("load",n,!1),n}}(0,a),s=a.adoptNode(e);return a.documentElement.appendChild(s),a.body.style.width=i+"px",a.body.style.height=o+"px",a}(l,r.documentElement.cloneNode(!0),0,0,a,c)},xt=function(t,e,n,r){this.id=this.id,this.renderer=new Et(this),this.options=e,this.document=n,this.container=n.createElement("div"),this.container.style.position="absolute",this.container.style.top="-10000px",this.container.style.width=e.width?e.width+"px":"auto",this.container.style.height=e.height?e.height+"px":"auto",n.body.appendChild(this.container)};xt.prototype=Object.create(wt.prototype);var St=function(t,e,n,r,i,o){this.node=t,this.zindex=e,this.parent=n,this.stack=r,this.children=[],this.bounds=o,this.clip=i};St.prototype.add=function(t){this.children.push(t),t.parent=this};var kt=function(){St.apply(this,arguments),this.ownStacking=this.node.isPositioned()||this.node.isFloating(),this.contexts=[]};(kt.prototype=Object.create(St.prototype)).constructor=kt,kt.prototype.add=function(t){this.children.push(t),t.parent=this},kt.prototype.addStack=function(t){this.contexts.push(t)};var Ct=function(t){function e(t,r){var i=this;this.canvas=t,this.context=t.getContext("2d"),this.options=r,r.contentImages.forEach((function(t){return i.context.drawImage(t,0,0,t.width,t.height)}))}var n=this;e.prototype.renderImage=function(t){this.context.drawImage(t,0,0)},this.canvas=t,this.context=t.getContext("2d"),this.taintCtx=document.createElement("canvas").getContext("2d"),this.width=t.width,this.height=t.height,this.images=new Map,this.svgs=new Map,this.ctx=document.createElement("canvas").getContext("2d")};function Et(t){this.canvas=t.document.createElement("canvas"),this.canvas.width=t.width*t.options.scale,this.canvas.height=t.height*t.options.scale,this.ctx=this.canvas.getContext("2d"),this.fontMetrics=new dt,this.ctx.scale(t.options.scale,t.options.scale)}Et.prototype.drawImage=function(t,e,n,r,i,o,a,c,s){this.ctx.drawImage(t,e,n,r,i,o,a,c,s)},Et.prototype.drawShape=function(t,e){this.ctx.save(),this.shape(t),this.ctx.fillStyle=e.toString(),this.ctx.fill(),this.ctx.restore()},Et.prototype.drawText=function(t,e,n,r){this.ctx.save(),this.ctx.font=t.join(" "),this.ctx.fillStyle=r,this.ctx.fillText(e,n[0],n[1]),this.ctx.restore()},Et.prototype.fill=function(t){this.ctx.save(),this.ctx.fillStyle=t,this.ctx.fill(),this.ctx.restore()},Et.prototype.shape=function(t){return this.ctx.beginPath(),t.forEach((function(t,e){0===e?this.ctx.moveTo(t.x,t.y):this.ctx.lineTo(t.x,t.y)},this)),this.ctx.closePath(),this},Et.prototype.gradient=function(t,e,n){return this.ctx.createLinearGradient(t,e,n.width,n.height)},Et.prototype.rectangle=function(t,e,n,r,i){this.ctx.fillStyle=i.toString(),this.ctx.fillRect(t,e,n,r)},Et.prototype.path=function(t){this.ctx.save(),this.ctx.beginPath(),t.forEach((function(t){"function"==typeof t.draw?t.draw(this.ctx):console.error("Invalid path",t)},this)),this.ctx.closePath(),this.ctx.restore()},Et.prototype.renderRepeat=function(t,e,n){var r=this.ctx.createPattern(t,e);this.ctx.fillStyle=r,this.ctx.fill()},Et.prototype.text=function(t,e,n){this.ctx.save(),this.ctx.font=t,this.ctx.textBaseline="bottom",this.ctx.fillStyle=n,this.ctx.fillText(e,0,0),this.ctx.restore()};var Tt={};function Ot(t){var e=Tt[t];return e?Promise.resolve(e):"data:"===t.substr(0,5)?Promise.resolve(t):new Promise((function(e,n){var r=new XMLHttpRequest;r.onload=function(){"text/xml"===r.getResponseHeader("content-type")?e(r.responseXML):"image/svg+xml"===r.getResponseHeader("content-type")?e((new DOMParser).parseFromString(r.responseText,"text/xml")):n("Invalid XML content type: "+r.getResponseHeader("content-type"))},r.onerror=n,r.open("GET",t,!0),r.send()}))}var Lt=function(t){var e={};return Array.prototype.slice.call(t,0).map((function(t){var n=t.name,r=t.value;return e[n]=r,e}))},It=function(t){var e,n,r,i=t.match(Lt.SVG_REGEXP);return i&&(e={x:parseInt(i[1],10),y:parseInt(i[2],10),width:parseInt(i[3],10),height:parseInt(i[4],10)},n=t.substring(Lt.SVG_REGEXP.lastIndex).trim(),r=n.length>0?n.split(" "):[void 0,void 0],e.xCoord=r[0],e.yCoord=r[1]),e};function Rt(t){return/^\d+px$/.test(t)}var Nt="border-box",Pt="padding-box",At="content-box",Dt="transparent",Mt=function(t){var e=this;this.getMethods(t),Object.keys(e).forEach((function(t){"function"==typeof e[t]&&e[t].bind(e)}))},zt=function(t){Mt.call(this,t)};(zt.prototype=Object.create(Mt.prototype)).constructor=zt,zt.prototype.getMethods=function(t){this.node=t;var e=this.node.ownerDocument.defaultView.getComputedStyle(this.node,null);this.style=e,this.borderLeftWidth=parseInt(e.borderLeftWidth,10),this.borderTopWidth=parseInt(e.borderTopWidth,10),this.borderRightWidth=parseInt(e.borderRightWidth,10),this.borderBottomWidth=parseInt(e.borderBottomWidth,10),this.paddingLeft=parseInt(e.paddingLeft,10),this.paddingTop=parseInt(e.paddingTop,10),this.paddingRight=parseInt(e.paddingRight,10),this.paddingBottom=parseInt(e.paddingBottom,10),this.width=parseInt(e.width,10),this.height=parseInt(e.height,10)};var Bt=function(t,e){return t.left+e.borderLeftWidth},Ft=function(t,e){return t.top+e.borderTopWidth},Vt=function(t,e){return t.width-(e.borderLeftWidth+e.borderRightWidth+e.paddingLeft+e.paddingRight)},Gt=function(t,e){return t.height-(e.borderTopWidth+e.borderBottomWidth+e.paddingTop+e.paddingBottom)};var Ut=function(t,e){return{left:Bt(t,e),top:Ft(t,e),width:Vt(t,e),height:Gt(t,e)}};function Wt(t,e,n,r){var i=Math.round(e.left+t.scrollX),o=Math.round(e.top+t.scrollY),a=Math.round(e.width),c=Math.round(e.height);return{left:i,top:o,width:a,height:c}}function Ht(t){for(var e=[];t.parent;){if(t.parent.clip)for(var n=0;n<t.parent.clip.length;n++)e.push(t.parent.clip[n]);t=t.parent}return e}function jt(t,e,n){return{left:t.left-n.scrollX,top:t.top-n.scrollY,width:e?e.width:t.width,height:e?e.height:t.height}}function Xt(t,e){var n=t.options,r=n.width,i=n.height;return{width:r?r:e.width,height:i?i:e.height,left:0,top:0}}function $t(t,e,n,r){var i,o,a;return t.clip.push({left:i=Math.max(e.left,n.left),top:o=Math.max(e.top,n.top),width:Math.min(e.left+e.width,n.left+n.width)-i,height:Math.min(e.top+e.height,n.top+n.height)-o}),t.clip[t.clip.length-1].width>0&&t.clip[t.clip.length-1].height>0}var Yt=function(t){this.src=t};Yt.prototype.promise=null;var qt=function(t){this.color=t};qt.prototype.isTransparent=function(){return 0===this.color.a};var Zt=function(t){this.colors=t,this.color=null,this.args=null},Kt=function(t){this.src=t,this.image=null};Kt.prototype.getImage=function(t,e){return this.image?Promise.resolve(this.image):new Promise((function(n,r){var i=new Image;i.onload=function(){n(i)},i.onerror=r,i.src=e?t.proxy(this.src):this.src}))};var Jt=function(t){this.color=t};Jt.prototype.isTransparent=function(){return this.color.a>0};var Qt=function(t,e){this.src=t,this.position=e},te=function(t,e,n,r,i){this.node=t,this.parent=e,this.stack=n,this.bounds=r,this.offset=i};function ee(t,e,n,r){var i,o,a,c=n?e.width:null,s=n?e.height:null;i={node:t,parent:r.get(t.parentNode),stack:t.parentNode?r.get(t.parentNode).stack:null,bounds:(o=t,a=e,new nt(o.offsetLeft+a.left,o.offsetTop+a.top,o.width,o.height)),offset:new te(t,r,n,c,s)},r.set(t,i)}var ne=function(t,e){var n=t.isPositioned()||t.isFloating()?t.getValue("z-index"):"auto",r="auto"!==n;return e?r?new kt(t,n,e):new St(t,n,e):new kt(t,n,null)},re=function(t){return"auto"!==t?parseInt(t,10):0},ie={};function oe(t,e,n){var r={node:t,parent:e,stack:e.stack,children:[],bounds:null,clip:null};e.children.push(r),e.stack.children.push(r),ie[t]=r}function ae(t,e,n,r){var i,o,a,c;i="auto"!==(a=(o=new In(t)).css("z-index"))?parseInt(a,10):0,(o=t.isPositioned()||t.isFloating())||(i=re(e.zindex)),c=new kt(t,i,e,n,r),e.ownStacking=o,e.contexts.push(c)}var ce=function(t,e,n){return t.reduce((function(t,r){return n(r)?t.concat(r.children.reduce((function(t,n){return e(n)?t.concat(n):t}),[])):t}),[])};var se=/^linear-gradient\((.+)\)$/i,le=/-?(\d{1,3})deg|to (left|right|top|bottom)(?: (left|right|top|bottom))?/,ue=/^((?:rgb|rgba)\(\d{1,3},\s\d{1,3},\s\d{1,3}(?:,\s\d?\.?\d+)?\))\s*(\d{1,3})?(%|px)?$/,fe=function(t){this.stops=t,this.direction=null},pe=function(t){this.value=t};function he(t){for(var e=t.match(se)[1].split(","),n={},r=0;r<e.length;r++){var i=e[r].trim().match(le);if(i)n.angle=i;else{var o=e[r].trim().match(ue);if(o){var a={};a.color=new pe(o[1]);var c=o[2];c?a.stop=c+o[3]:a.stop=null,n.stops?n.stops.push(a):n.stops=[a]}}}return n.stops=n.stops||[],n.stops.length||n.stops.push({color:new pe("transparent"),stop:null}),n.stops.length||n.stops.push({color:new pe("transparent"),stop:null}),n};var de=function(t,e,n,r){this.left=t,this.top=e,this.width=n,this.height=r};function ge(t){var e=function(t,e,n){var r;if(!/px$/.test(e[0]))return null;var i=b(x(e[0]));switch(e[1]){case"top":r={x:n.width/2,y:0};break;case"right":r={x:n.width,y:n.height/2};break;case"bottom":r={x:n.width/2,y:n.height};break;case"left":r={x:0,y:n.height/2};break;default:r={x:0,y:0}}return"top"===e[1]||"bottom"===e[1]?r.x+=i:r.y+=i,r}(0,t.slice(1),n);if(null===e)switch(t[1]){case"top":e={x:n.width/2,y:0};break;case"right":e={x:n.width,y:0};break;case"bottom":e={x:n.width/2,y:n.height};break;case"left":e={x:0,y:n.height}}else e={x:b(x(t[1])),y:b(x(t[2]))};return e}var me={};function ve(t){var e=t.options;e.logging&&window.console.log("html2canvas "+me.version),e.onrendered=e.onrendered||function(){},/^(about|javascript|data):/.test(g(window.location.href))&&e.allowTaint===!0===!1&&Promise.reject("Canvas is tainted, rendering might fail.");var n=e.scale;return new Promise((function(r,i){var o=a(e.foreignObjectRendering)?new Ce(i,e,window.document,n):new Ee(i,e,window.document,n),c=ye(o),s=new ye(o);o.render(t,c,s,e,this.windowBounds).then((function(e){var n=be(e,this.options.backgroundColor,this.options.removeContainer);if("function"==typeof this.options.onrendered&&this.options.onrendered(n),this.options.removeContainer===!0)this.renderer.container.parentNode.removeChild(this.renderer.container),this.renderer=null;else for(;this.renderer.container.hasChildNodes();)this.renderer.container.removeChild(this.renderer.container.firstChild);r(n)}),(function(t){i(t)}))}))}var ye=function(t){var e,n,r=t.options,i=l(),o=r.proxy,a=r.imageTimeout;this.proxy=function(t){if(!o)return Promise.reject("No proxy defined");var e=t.substring(0,256);return n[e]?n[e]:n[e]=new Promise((function(n,i){var o=document.createElement("script");o.src=r.proxy+"?url="+encodeURIComponent(t)+"&callback=html2canvas.proxy."+l(),o.onerror=i,window.html2canvas.proxy[l()]=function(t){var e=document.createElement("a");e.href=t,t=e.href,r.cache.set(r.proxyUrl,t),n(t)},document.body.appendChild(o)}))},this.image=function(t){var e=t.image,n=t.cache;if(p(e.src))return Promise.resolve(e);var r=this;if(n)return new Promise((function(t){n.then(r.proxy).then(t)}));if(o)return this.proxy(e.src);var c=new Promise((function(t,n){var r=new Image,o=function(){r.onload=null,r.onerror=null,r.removeEventListener("load",o,!1),r.removeEventListener("error",l,!1),n(r)},l=function(){clearTimeout(e),o()};r.addEventListener("load",o,!1),r.addEventListener("error",l,!1),e=setTimeout(l,a+1e4),r.src=e.src}));return c.then((function(){}))},this.post=function(t,e,n){return new Promise((function(i,a){var c=new XMLHttpRequest;c.onreadystatechange=function(){4===c.readyState&&(200===c.status?i(c.response):a({status:c.status,statusText:c.statusText}))},c.open("POST",r.proxy,true),c.setRequestHeader("Content-Type","application/x-www-form-urlencoded"),c.send("url="+encodeURIComponent(t)+"&content="+encodeURIComponent(e))}))},this.log=function(){var t,e;t=arguments,e=this,window.console.log.apply(window.console,t)}},be=function(t,e,n){var r=t.width,i=t.height,o=document.createElement("canvas");return o.width=r,o.height=i,e&&function(t,e,n,r){var i=t.getContext("2d");i.fillStyle=r,i.fillRect(0,0,e,n)}(o,r,i,e),o.getContext("2d").drawImage(t,0,0),o},we=function(t,e,n,r,i,o){this.node=t,this.zindex=e,this.parent=n,this.stack=r,this.children=[],this.bounds=o,this.clip=i};we.prototype.add=function(t){this.children.push(t),t.parent=this};var xe=function(){we.apply(this,arguments),this.ownStacking=this.node.isPositioned()||this.node.isFloating(),this.contexts=[]};(xe.prototype=Object.create(we.prototype)).constructor=xe,xe.prototype.add=function(t){this.children.push(t),t.parent=this},xe.prototype.addStack=function(t){this.contexts.push(t)};var Se=function(t){this.canvas=t,this.context=t.getContext("2d")};Se.prototype.renderImage=function(t){this.context.drawImage(t,0,0)};var ke=function(t){var e,n;this.canvas=t,this.context=t.getContext("2d"),this.taintCtx=document.createElement("canvas").getContext("2d"),this.width=t.width,this.height=t.height,this.images=e,this.svgs=n,this.ctx=document.createElement("canvas").getContext("2d")},Ce=function(t,e,n,r){var i,o,a,c=e.windowWidth,s=e.windowHeight;a=e.scrollX,o=e.scrollY,i=n.implementation.createHTMLDocument(""),this.width=c,this.height=s,this.renderer=new ke(this),this.options=e,this.document=i,this.container=this.document.createElement("iframe"),this.container.style.visibility="hidden",this.container.style.position="absolute",this.container.style.left="-10000px",this.container.style.top="0px",this.container.width=c,this.container.height=s,this.container.scrolling="no",n.body.appendChild(this.container),this.container.contentWindow.document.open(),this.container.contentWindow.document.close(),this.container.contentWindow.document.documentElement.style.width=c+"px",this.container.contentWindow.document.documentElement.style.height=s+"px",this.container.contentWindow.document.documentElement.style.overflow="hidden",this.container.contentWindow.document.body.style.width=c+"px",this.container.contentWindow.document.body.style.height=s+"px",this.container.contentWindow.document.body.style.overflow="hidden",this.container.contentWindow.scroll(a,o)},Ee=function(t,e,n,r){this.renderer=new ke(this),this.options=e,this.document=n,this.container=this.document.createElement("div"),this.container.style.position="absolute",this.container.style.top="-10000px",this.container.style.width=e.width?e.width+"px":"auto",this.container.style.height=e.height?e.height+"px":"auto",n.body.appendChild(this.container)};function Te(t){return/^(none|hidden|clip|scroll|auto)$/.test(t)}function Oe(t,e){return t.substr(e)}function Le(t){this.values=t}function Ie(t,e){for(var n=0,r=0;r<e.length;r++)n+=e[r].width;return n}function Re(t){return"string"==typeof t?t.replace(/\s+/g," ").trim():t}function Ne(t,e,n,r){this.r=0,this.g=0,this.b=0,this.a=null;var i=this.toRGB(t)||this.toRGB(e)||this.toRGB(n);"string"==typeof i?this.parse(i):"object"==typeof i&&(this.r=i.r,this.g=i.g,this.b=i.b,this.a=i.a),"number"==typeof this.a||(this.a=1)}Ne.prototype.toRGB=function(t){var e=/^#([a-fA-F0-9]{3}|[a-fA-F0-9]{6})$/,n=/^rgb\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})\)$/,r=/^rgba\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d?\.?\d+)\)$/,i=null;if("string"==typeof t){var o=t.match(e);if(o){if(6===o[1].length){i={r:parseInt(o[1].substring(0,2),16),g:parseInt(o[1].substring(2,4),16),b:parseInt(o[1].substring(4,6),16),a:null}}else i={r:parseInt(o[1].charAt(0)+o[1].charAt(0),16),g:parseInt(o[1].charAt(1)+o[1].charAt(1),16),b:parseInt(o[1].charAt(2)+o[1].charAt(2),16),a:null};return i}var a=t.match(n);if(a)return{r:parseInt(a[1],10),g:parseInt(a[2],10),b:parseInt(a[3],10),a:null};var c=t.match(r);if(c)return{r:parseInt(c[1],10),g:parseInt(c[2],10),b:parseInt(c[3],10),a:parseFloat(c[4])}}return i},Ne.prototype.toString=function(){return null!==this.a&&1!==this.a?"rgba("+this.r+","+this.g+","+this.b+","+this.a+")":"rgb("+this.r+","+this.g+","+this.b+")"},Ne.prototype.parse=function(t){if(this.r=this.g=this.b=0,"transparent"===t)return this.a=0,this;var e=Pe[t];return e?this.r=e[0]:this.r=Pe.black[0],this.g=e?e[1]:Pe.black[1],this.b=e?e[2]:Pe.black[2],this};var Pe={aliceblue:[240,248,255],antiquewhite:[250,235,215],aqua:[0,255,255],aquamarine:[127,255,212],azure:[240,255,255],beige:[245,245,220],bisque:[255,228,196],black:[0,0,0],blanchedalmond:[255,235,205],blue:[0,0,255],blueviolet:[138,43,226],brown:[165,42,42],burlywood:[222,184,135],cadetblue:[95,158,160],chartreuse:[127,255,0],chocolate:[210,105,30],coral:[255,127,80],cornflowerblue:[100,149,237],cornsilk:[255,248,220],crimson:[220,20,60],cyan:[0,255,255],darkblue:[0,0,139],darkcyan:[0,139,139],darkgoldenrod:[184,134,11],darkgray:[169,169,169],darkgreen:[0,100,0],darkgrey:[169,169,169],darkkhaki:[189,183,107],darkmagenta:[139,0,139],darkolivegreen:[85,107,47],darkorange:[255,140,0],darkorchid:[153,50,204],darkred:[139,0,0],darksalmon:[233,150,122],darkseagreen:[143,188,143],darkslateblue:[72,61,139],darkslategray:[47,79,79],darkslategrey:[47,79,79],darkturquoise:[0,206,209],darkviolet:[148,0,211],deeppink:[255,20,147],deepskyblue:[0,191,255],dimgray:[105,105,105],dimgrey:[105,105,105],dodgerblue:[30,144,255],firebrick:[178,34,34],floralwhite:[255,250,240],forestgreen:[34,139,34],fuchsia:[255,0,255],gainsboro:[220,220,220],ghostwhite:[248,248,255],gold:[255,215,0],goldenrod:[218,165,32],gray:[128,128,128],green:[0,128,0],greenyellow:[173,255,47],grey:[128,128,128],honeydew:[240,255,240],hotpink:[255,105,180],indianred:[205,92,92],indigo:[75,0,130],ivory:[255,255,240],khaki:[240,230,140],lavender:[230,230,250],lavenderblush:[255,240,245],lawngreen:[124,252,0],lemonchiffon:[255,250,205],lightblue:[173,216,230],lightcoral:[240,128,128],lightcyan:[224,255,255],lightgoldenrodyellow:[250,250,210],lightgray:[211,211,211],lightgreen:[144,238,144],lightgrey:[211,211,211],lightpink:[255,182,193],lightsalmon:[255,160,122],lightseagreen:[32,178,170],lightskyblue:[135,206,250],lightslategray:[119,136,153],lightslategrey:[119,136,153],lightsteelblue:[176,196,222],lightyellow:[255,255,224],lime:[0,255,0],limegreen:[50,205,50],linen:[250,240,230],magenta:[255,0,255],maroon:[128,0,0],mediumaquamarine:[102,205,170],mediumblue:[0,0,205],mediumorchid:[186,85,211],mediumpurple:[147,112,219],mediumseagreen:[60,179,113],mediumslateblue:[123,104,238],mediumspringgreen:[0,250,154],mediumturquoise:[72,209,204],mediumvioletred:[199,21,133],midnightblue:[25,25,112],mintcream:[245,255,250],mistyrose:[255,228,225],moccasin:[255,228,181],navajowhite:[255,222,173],navy:[0,0,128],oldlace:[253,245,230],olive:[128,128,0],olivedrab:[107,142,35],orange:[255,165,0],orangered:[255,69,0],orchid:[218,112,214],palegoldenrod:[238,232,170],palegreen:[152,251,152],paleturquoise:[175,238,238],palevioletred:[219,112,147],papayawhip:[255,239,213],peachpuff:[255,218,185],peru:[205,133,63],pink:[255,192,203],plum:[221,160,221],powderblue:[176,224,230],purple:[128,0,128],rebeccapurple:[102,51,153],red:[255,0,0],rosybrown:[188,143,143],royalblue:[65,105,225],saddlebrown:[139,69,19],salmon:[250,128,114],sandybrown:[244,164,96],seagreen:[46,139,87],seashell:[255,245,238],sienna:[160,82,45],silver:[192,192,192],skyblue:[135,206,235],slateblue:[106,90,205],slategray:[112,128,144],slategrey:[112,128,144],snow:[255,250,250],springgreen:[0,255,127],steelblue:[70,130,180],tan:[210,180,140],teal:[0,128,128],thistle:[216,191,216],tomato:[255,99,71],turquoise:[64,224,208],violet:[238,130,238],wheat:[245,222,179],white:[255,255,255],whitesmoke:[245,245,245],yellow:[255,255,0],yellowgreen:[154,205,50]};function Ae(t,e){this.src=t,this.image=null;var n=this;this.promise=e?new Promise((function(e,r){n.image=new Image,n.image.onload=e,n.image.onerror=r,n.image.src=t,n.image.complete===!0&&e(n.image)})):this.loadImage(t)}Ae.prototype.loadImage=function(t){return Ot(t).then((function(t){var e=document.createElement("canvas");e.width=t.documentElement.width.baseVal.value,e.height=t.documentElement.height.baseVal.value;var n=e.getContext("2d");return n.drawImage(t.documentElement,0,0),e}))},Ae.prototype.promise=null;var De=function(t,e,n,r){this.r=0,this.g=0,this.b=0,this.a=null,this.fromArray(t)||this.namedColor(e)||this.rgb(n)||this.rgba(r)};function Me(t){this.value=t}function ze(t,e,n,r){return new De(t,e,n,r)}De.prototype.fromArray=function(t){return Array.isArray(t)&&(this.r=t[0],this.g=t[1],this.b=t[2]),Array.isArray(t)},De.prototype.namedColor=function(t){var e=Pe[t.toLowerCase()];return e?(this.r=e[0],this.g=e[1],this.b=e[2],!0):!1},De.prototype.rgb=function(t){var e=t.match(/^rgb\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})\)$/);return e&&(this.r=Number(e[1]),this.g=Number(e[2]),this.b=Number(e[3])),e},De.prototype.rgba=function(t){var e=t.match(/^rgba\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d?\.?\d+)\)$/);return e&&(this.r=Number(e[1]),this.g=Number(e[2]),this.b=Number(e[3]),this.a=Number(e[4])),e},De.prototype.toString=function(){return null!==this.a&&1!==this.a?"rgba("+this.r+","+this.g+","+this.b+","+this.a+")":"rgb("+this.r+","+this.g+","+this.b+")"};var Be=function(t){if("transparent"===t)return new De([0,0,0,0]);var e=t.match(Ve);if(e)return new De(e.slice(1));var n=t.match(Ge);if(n)return new De(n.slice(1).map((function(t){return Number(t)})));var r=t.match(Ue);return r?new De(r.slice(1,4).map((function(t){return Number(t)}))):new De([],"transparent",t)},Fe=/^#([a-fA-F0-9]{3}$|[a-fA-F0-9]{6}$)/,Ve=/^rgba\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3}),\s*(\d?\.?\d+)\)$/,Ge=/^rgb\((\d{1,3}),\s*(\d{1,3}),\s*(\d{1,3})\)$/,Ue=/^hsl\((\d{1,3}),\s*(\d{1,3})%,\s*(\d{1,3})%\)$/,We=/^hsla\((\d{1,3}),\s*(\d{1,3})%,\s*(\d{1,3})%,\s*(\d?\.?\d+)\)$/;function He(t,e){return t.contains?t.contains(e):t===e}function je(t,e){for(var n=0;n<e.length;n++){var r=e[n];if(r.node.contains(t.node)){var i=He(r.node,t.node)&&r.node!==t.node;if(i){for(var o=!1,a=t.parent.children.indexOf(t),c=a-1;c>=0;c--){var s=t.parent.children[c];if(He(s.node,r.node))o=!0;else break}o||(r.parent.children.splice(r.parent.children.indexOf(r),1),t.parent.children.splice(a+1,0,r))}}else{i=He(t.node,r.node);i?console.log("parent contains child"):console.log("child contains parent")}}return!1}function Xe(t,e){return{left:t,top:e,width:0,height:0}}function $e(t){this.direction=t,this.points=[]}function Ye(t,e){if(null===t)return[];var n=t.zIndex.order,r=t.zIndex.order.map((function(t){var e=t.node;return{width:e.width,height:e.height,clip:e.clip,left:e.left,top:e.top,node:t}})),i=function(t,e){return t.reduce((function(t,n){var r=e(n)?t.concat(n):t;return t.concat(ce(n.children,e,e))}),[])}(n[n.length-1],(function(t){return!o(e,t.node)})))}function qe(t,e){return e.left-t.left+(e.top-t.top)}function Ze(t){var e=t.length>0?t[0].node:null;return t.length>0&&(t[0].node=null),e}function Ke(t){var e=null,n=null;return function(r,i,o,a,c){e?n=setTimeout((function(){t.call(r,i,o,a,c),e=null}),500):(e=!0,t.call(r,i,o,a,c))}}(function(t,e,n,r,i){var o=function(t,e,n){var r={};return Object.keys(e).forEach((function(i){var o=n[i];r[i]=void 0!==o?o:t[i]})),r}({x:e.left,y:e.top,w:e.width,h:e.height},{x:n.left,y:n.top,w:n.width,h:n.height},i);return t.drawImage(r.x,r.y,r.w,r.h),!1});function Je(t){var e=t.match(Qe);if(e){var n=e.slice(1);return new fe(n.map((function(t){var e=t.match(tn);return{color:new pe(e[1]),stop:e[2]?parseInt(e[2].substr(0,e[2].length-1),10)/100:null}})))}return null}var Qe=/^((?:rgb|rgba)\(\d{1,3},\s\d{1,3},\s\d{1,3}(?:,\s\d?\.?\d+)?\))\s*(\d{1,3})?(%|px)?$/,tn=/((?:rgb|rgba)\(\d{1,3},\s\d{1,3},\s\d{1,3}(?:,\s\d?\.?\d+)?\))\s*(\d{1,3})?(%|px)?/;function en(t,e,n,r){return new z(t,e,n,r)}var rn=function(t){return"none"!==t},on=function(t){return"auto"!==t};function an(t,e,n){return t.width>0&&t.height>0&&(e.path([new F(t.left,t.top,t.width,t.height)]),e.fill(n)),[]}function cn(t,e){for(var n="",r=0;r<t.length;r++)n+=String.fromCharCode(t[r]);return n}function sn(t,e,n,r){var i,o,a=t.length;return r?function(t,e){var n=t.split(",");return 1===n.length?Promise.resolve(new Response(d(h(n[0])),{headers:{"Content-Type":e}})):Promise.reject("Only single base64 images are supported with cors")}(t,"image/"+r):O(t).catch((function(){return new Promise((function(r,i){e.post(t,n,"json").then((function(t){var e=JSON.parse(t);r(e.substring(e.indexOf(",")+1))})).catch((function(t){i(t)}))}))})).then((function(t){return d(t)}))}function ln(t){var e={};return Object.keys(t).forEach((function(n){e[n.replace(/([A-Z])/g,"-$1").toLowerCase()]=t[n]})),e}function un(t,e,n){return{r:i(t,0,255),g:i(e,0,255),b:i(n,0,255)}}var fn={};function pn(t,e){if(fn[t])return fn[t];var n=new Image,r="http://www.w3.org/2000/svg",i=document.createElementNS(r,"svg"),o=document.createElementNS(r,"foreignObject");return i.setAttribute("width",e.width),i.setAttribute("height",e.height),o.setAttribute("width",e.width),o.setAttribute("height",e.height),o.setAttribute("x",0),o.setAttribute("y",0),o.setAttribute("externalResourcesRequired","true"),i.appendChild(o),o.appendChild(t),n.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(i.outerHTML),fn[t]=new Promise((function(t){n.onload=function(){t(n)}})),fn[t]}var hn=function(t){this.colorStops=t,this.angle=null,this.color=null};var dn=function(){function t(t,e){var n;this._options=t,this.window=e,this.Promise=t.Promise||Promise,this.requestAnimationFrame="function"==typeof t.requestAnimationFrame?t.requestAnimationFrame:function(t){return e.setTimeout(t,1e3/60)},this.setTimeout=function(t,n){return e.setTimeout(t,n)},this.nodes=new dn(t.ignoreElements),n={},this.fontMetrics=new dt,this.images=new pn,this.svgs=new pn,this.cleaners=[],this.options=t,this.document=e.document,this.body=e.document.body,this.render=this.render.bind(this),this.parse=this.parse.bind(this)}return t.prototype.render=function(t,e){var n=this;return this.run(t,e).then((function(r){return n.document.body.removeChild(r),new Ct(e,n.options)}))},t.prototype.run=function(t,e){var n=this.createContainer(e),r=this.createClone(t,n,this.options);return this.parse(r,t).then((function(){return n}))},t.prototype.createContainer=function(t){var e=this.document.createElement("div");return e.id="html2canvas-container",e.style.visibility="hidden",e.style.position="absolute",e.style.left="-10000px",e.style.top="0px",e.style.border="0",e.width=t.width+"px",e.height=t.height+"px",this.document.body.appendChild(e),e},t.prototype.createClone=function(t,e,n){var r=t.cloneNode(!0);return e.appendChild(r),this.resolveSvg(r),this.cleaners.push((function(){e.removeChild(r)})),r},t.prototype.resolveSvg=function(t){var e=this;t.querySelectorAll("svg").forEach((function(n){var r=new Ae(n.outerHTML);e.svgs.addImage(r)}))},t.prototype.inlineFormatting=function(t){var e=this;Array.from(t.querySelectorAll("*")).forEach((function(t){e.inlineStyle(t)}))},t.prototype.inlineStyle=function(t){var e=t.ownerDocument.defaultView.getComputedStyle(t,null),n=y(e);t.setAttribute("style",Object.keys(n).map((function(t){return t+" : "+n[t]})))},t.prototype.parse=function(t,e){return this.inlineFormatting(t),function(t){var e=t.document,n=t.options,r=t.nodes,i=t.images,o=e.body,a=r.create(o);return function e(r){var c=r.childNodes;Array.from(c).forEach((function(c){if(1===c.nodeType&&!n.ignoreElements(c)){var s=r.create(c);o(s,r),e(s)}else if(3===c.nodeType){var l=r.create(c);i.loadText(l)}}))}(a),a}(this)},t}(),gn=function(t,e){var n=window.getComputedStyle(t,e);this.getPropertyValue=function(t){var e=(/^-ms-/.test(t)?n.getPropertyValue(t.replace(/^-ms-/,"ms-")):n.getPropertyValue(t))||"";return""===e?n.getPropertyValue(t.replace(/-([a-z])/g,(function(t){return t[1].toUpperCase()}))):e}},mn=/^(none|hidden|clip|scroll|auto)$/i;var vn={};function yn(t){if(vn[t])return Promise.resolve(vn[t]);var e=new Image;return vn[t]=new Promise((function(n,r){e.onload=n,e.onerror=r,e.src=t,!0===e.complete&&n(e)}))}var bn,wn={},xn={};function Sn(t){var e,n=t.split(" ");return n.length>2?e="":n.length<2&&(n.push(n[0]),e=""),2===n.length?{x:n[1],y:n[0]}:void 0}function kn(t,e,n){var r=e.length-t.length;return r<=0?n.slice(e.length-1,n.length):n.slice(0,t.length-1).concat(n.slice(r,n.length))}function Cn(t,e){var n=t.clone(),r=n.getContext("2d");return r.translate(e.left,e.top),r.drawImage(t,0,0),n}function En(t,e,n,r){for(var i=[],o=Math.round(n/2),a=0;a<t.length;a++){var c=t[a];c.x-o,c.y-o}var s,l,u,f,p=new et(n,r);s=0;for(var h=[];s<t.length;s++){var d=t[s],g={r:(l=d.color)>>>16&255,g:l>>>8&255,b:255&l,a:l>>>24&255};g.a>0&&p.set(d.x,d.y,g)}if(e){for(s=0;s<e.length;s++)u=e[s].x,f=e[s].y,p.set(u,f,{r:255,g:0,b:0,a:255});var m=function(t,e){return t.map((function(t){for(var n=[],r=0;r<e.length;r++){var i=e[r];if(t.x===i.x-1||t.x===i.x+1||t.x===i.x){if(t.y===i.y||t.y-1===i.y||t.y+1===i.y){var o=!1;n.push({x:i.x,y:i.y})}}}return n}))}(e,t);for(s=0;s<m.length;s++)for(var v=m[s],y=0;y<v.length;y++)u=v[y].x,f=v[y].y,p.set(u,f,{r:255,g:255,b:0,a:255})}return p}function Tn(t,e,n,r,i){var o={top:0,left:0,width:i,height:r},a={};return"auto"===n?a=function(t,e,n){for(var r,i,o,a,c,s,l,u,f,p=e.width,h=e.height,d={top:0,left:0,width:p,height:h},g=t.cloneNode(!0),m=g.getContext("2d"),v=[],y=0;y<p;y+=10)for(var b=0;b<h;b+=10)v.push({x:y,y:b});return r=function(t){for(var e=t.length-1;e>=0;e--)if(0!==t[e].color.a)return t[e];return null}([{x:0,y:0},{x:p,y:h},{x:0,y:h},{x:p,y:0}]),i=function(t){for(var e=t.length-1;e>=0;e--)if(0!==t[e].color.a)return t[e];return null}([{x:0,y:0},{x:p,y:h},{x:0,y:h},{x:p,y:0}]),o=function(t){for(var e=0;e<t.length;e++)if(0!==t[e].color.a)return t[e];return null}([{x:0,y:0},{x:p,y:h},{x:0,y:h},{x:p,y:0}]),a=function(t){for(var e=0;e<t.length;e++)if(0!==t[e].color.a)return t[e];return null}([{x:0,y:0},{x:p,y:h},{x:0,y:h},{x:p,y:0}]),c=function(t,e){return{left:t,top:e,width:p-t,height:h-e}}((l=o?o.x:0),(f=a?a.y:0)),s=function(t,e){return{left:l,top:f,width:t-l,height:e-f}}((u=r?r.x:0),(s=i?i.y:0)),{top:c.top,left:c.left,width:c.width,height:c.height}}({},e,n):a=o,a}function On(t,e,n,r){return{x:t.x+n,y:t.y+r}}var Ln=function(t,e,n){this.node=t,this.owner=e,this.options=n,this.style=null,this.stylecache={}};Ln.prototype.getValue=function(t){var e=this.styleCache(t);return e?this.stylecache[t]:this.css(t)};var In=function(t){return new Ln(t)};In.prototype.css=function(t,e){return this.style||(this.style=e.getComputedStyle(this.node,null)),this.style.getPropertyValue(t)},In.prototype.prefixed=function(t,e){var n=["","webkit","moz","o","ms"];this.style||(this.style=e.getComputedStyle(this.node,null));for(var r=0;r<n.length;r++){var i=n[r];if(void 0!==(i?this.css("-"+i.toLowerCase()+"-"+t):this.css(t)))return i}},In.prototype.bounds=function(t,e,n){return new de(t.left,t.top,t.width,t.height)},In.prototype.size=function(){return new z(this.width(),this.height())},In.prototype.width=function(){var t=this.cssInt("width");if(null===t)throw new Error("Width for node not available");return t},In.prototype.height=function(){var t=this.cssInt("height");if(null===t)throw new Error("Height for node not available");return t},In.prototype.cssInt=function(t){var e=parseInt(this.css(t),10);return isNaN(e)?null:e},In.prototype.color=function(t){return new Ne(this.css(t))},In.prototype.styleCache=function(t,e,n){var r;if(void 0!==e)this.stylecache[t]=e;else{if(this.stylecache.hasOwnProperty(t))return this.stylecache[t]}return this.stylecache[t]};var Rn=function(){function t(e){this.options=e}return t.prototype.get=function(t,e){var n;if(this.options.cache){if(this.options.cache.has(t)){var r=this.options.cache.get(t);if(!e(r))return null}n=e(t)}return n},t}(),Nn=function(t,e,n,r){var i,o,a;this.zindex=n,this.node=t,i="auto"===(a=(o=new In(t)).css("z-index"))?0:Number(a),this.zIndex=new An(i,o,null),this.isPositioned="static"!==o.css("position")};Nn.prototype.getParent=function(){return this.node===this.node.ownerDocument.documentElement?null:this.node.parentNode};var Pn=function(t){this.nodes=t.slice(0).sort((function(t,e){return t.zIndex.order-e.zIndex.order}))};Pn.prototype.getZIndex=function(t){return this.nodes.filter((function(e){return e.zIndex.order>=t}))},Pn.prototype.getNonPositioned=function(){return this.nodes.filter((function(t){return!t.isPositioned}))};var An=function(t,e,n){this.order=t,this.owner=e,this.parent=n};var Dn,Mn={};function zn(t){return Mn[t]?Mn[t]:(Dn||(Dn=document.createElement("div")),Dn.style.textTransform=t,Dn.style.textTransform)}var Bn=function(t,e,n){this.node=t,this.text=e,this.bounds=n,this.bounds.width=t.parent.style.measureText(e).width,this.bounds.height=parseInt(t.parent.style.css("font-size"),10)};Bn.prototype.bounds=null,Bn.prototype.text=null;var Fn="auto",Vn={};function Gn(t,e,n){var r=n?e.width:null,i=n?e.height:null;return new Nn(t,new Ln(t),r,i)}function Un(t,e){var n=t.node;return[n.offsetLeft,n.offsetTop,n.offsetWidth,n.offsetHeight]}var Wn=/^data:image\/(.+);base64,(.*)$/,Hn=/^(\w+)\((.+)\)$/,jn=/^([a-z-]+)\s*$/i;var Xn,$,Yn,qn,Zn="none",Kn="hidden",Jn="collapse",Qn="visible",tr="absolute",er="relative",nr="fixed",rr="static",ir="auto",or=function(t){return"string"==typeof t?document.getElementById(t):t},ar=function(t){return new cr(t)},cr=function(t){this.node=t,this.nodeName=t.nodeName.toLowerCase(),this.style=null,this.isPositioned=null,this.isFloating=null,this.isStackingContext=null,this.clip=null,this.bounds=null};function sr(t){var e=t.match(Hn);if(e)return new Le([e[2]])}function lr(t){var e=t.match(jn);if(e)return new Me(e[1])}function ur(t){for(var e=[],n=0;n<t.length;n++){var r=t[n];if("string"==typeof r){var i=sr(r);i?e.push(i):e.push(lr(r))}else e.push(r)}return e}function fr(t,e){for(var n=[],r=0;r<t.length;r++){var i=t[r];if(Array.isArray(i))n.push.apply(n,i);else{var o=i.value.split(" ");n.push(o)}}return n}cr.prototype.getValue=function(t){this.style||(this.style=window.getComputedStyle(this.node,null));var e=(/^-ms-/.test(t)?this.style.getPropertyValue(t.replace(/^-ms-/,"ms-")):this.style.getPropertyValue(t))||"";return""===e?this.style.getPropertyValue(t.replace(/-([a-z])/g,(function(t){return t[1].toUpperCase()}))):e},cr.prototype.getClip=function(){var t=this.getValue("clip").match(Hn);return t?new Le([t[2]]):null},cr.prototype.getBounds=function(){return this.node.getBoundingClientRect()},cr.prototype.isElement=function(){return 1===this.node.nodeType},cr.prototype.isPositioned=function(){return"static"!==this.getValue("position")},cr.prototype.isPseudoElement=function(){return 2===this.node.nodeType},cr.prototype.isTextNode=function(){return 3===this.node.nodeType},cr.prototype.isIframe=function(){return"iframe"===this.nodeName},cr.prototype.isImage=function(){return"img"===this.nodeName},cr.prototype.isCanvas=function(){return"canvas"===this.nodeName},cr.prototype.isInput=function(){return"input"===this.nodeName},cr.prototype.isSelect=function(){return"select"===this.nodeName},cr.prototype.isTextarea=function(){return"textarea"===this.nodeName},cr.prototype.isSVG=function(){return"svg"===this.nodeName},cr.prototype.isSVGElement=function(){return this.node.ownerSVGElement},cr.prototype.isFloating=function(){return/left|right|inline-block/.test(this.getValue("float"))||/inline-block/.test(this.getValue("display"))},cr.prototype.isStackingContext=function(){return this.isPositioned()&&"auto"!==this.getValue("z-index")||"1">this.getValue("opacity")||-1!==this.getValue("transform").indexOf("matrix")||"none"!==this.getValue("filter")||"clip"===this.getValue("-webkit-mask-box-image")},cr.prototype.isTable=function(){return/table-cell|table-row|table-caption|inline-table|table-column-group|table-header-group|table-footer-group|table-row-group|table-column|table/.test(this.getValue("display"))},cr.prototype.isDisplayNone=function(){return"none"===this.getValue("display")},cr.prototype.isVisibilityHidden=function(){return"hidden"===this.getValue("visibility")},cr.prototype.isOverflowHidden=function(){return/hidden|scroll|auto/.test(this.getValue("overflow"))||/hidden|scroll|auto/.test(this.getValue("overflow-y"))||/hidden|scroll|auto/.test(this.getValue("overflow-x"))};var pr=function(){this.x=0,this.y=0},hr=function(){this.storage={}};hr.prototype.get=function(t){return void 0===t.id?this.find(t):this.storage[t.id]},hr.prototype.find=function(t){for(var e in this.storage)if(this.storage.hasOwnProperty(e)&&this.storage[e].node===t)return this.storage[e];return null},hr.prototype.set=function(t,e){t.id||(e.id=l()),this.storage[t.id]=e},hr.prototype.create=function(t){var e=this.get(t);return e||this.set(t,new ar(t))};var dr,gr=new hr;var mr=function(t,e){return{get:function(t,e){return this.data[t]}},vr=function(t){return{width:0,height:0,left:0,top:0}},yr=function(t){return function(e,n,r,i,o){var a=n(e),c=r(e);return{node:e,zIndex:t(e,a,c),style:a,bounds:i(e),display:o(e)}}};function br(t){var e={};return Object.keys(t).forEach((function(n){e[n]=function(r){return new cr(r).getValue(n)}})),e}function wr(t){var e,n=t.style.getValue("border-radius");return e={tl:0,tr:0,br:0,bl:0},n.split(" ").forEach((function(t,n){switch(n){case 0:e.tl=e.tr=e.br=e.bl=parseInt(t,10);break;case 1:e.tr=e.bl=parseInt(t,10);break;case 2:e.br=parseInt(t,10);break;case 3:e.bl=parseInt(t,10)}})),e}function xr(t,e,n,r){return{type:n,value:r}}function Sr(t,e,n,r){for(var i=[],o=n.split(" "),a=0;a<o.length;a++){var c=o[a];if(0===c.indexOf("url(")){var s=c.match(/^url\((.*)\)/);if(s)i.push(xr(0,0,"image",s[1]));else{var l=c.match(Wn);i.push(l?xr(0,0,"image","data:"+l[1]+";base64,"+l[2]):xr(0,0,"image",c))}}else if(0===c.indexOf("linear-gradient")){var u=he(c);u&&i.push(xr(0,0,"linear-gradient",u))}else i.push(xr(0,0,"color",new Ne(c)))}return i}var kr=function(t){this.value=t};function Cr(t){for(var e=[],n=0;n<t.length;n++)e.push.apply(e,function(t){var e=[];return t.split(",").forEach((function(t){e.push(t.trim())})),e}(t[n].value));return e}function Er(t){return new kr(t)}function Tr(t,e){for(var n=0;n<t.length;n++)"function"==typeof t[n]&&t[n](e)}function Or(t){return"static"!==t.css("position")}function Lr(t){return{left:t.cssInt("padding-left"),right:t.cssInt("padding-right"),top:t.cssInt("padding-top"),bottom:t.cssInt("padding-bottom")}}function Ir(t,e){for(var n=[],r=0;r<e.length;r++){var i=e[r];if(i.isElement()){var o=i.isStackingContext();o?n.push(ne(i,o,e)):n.push(i)}}return n}function Rr(t,e){return{node:t,parent:e,style:new cr(t),zindex:new ar(t).getValue("z-index"),children:[],bounds:null,clip:null}}function Nr(t,e){var n;if(null!==t.parent){var r=t.parent.children;return(n=r.indexOf(t))>-1?(n--,r[n]):null}return null}function Pr(t,e,n){return{left:e.left+n.left,top:e.top+n.top,width:t.width,height:t.height}}function Ar(t,e,n){var r;return e.isPositioned()?(r=e.getValue("position"),n.isPositioned()):r=e.getValue("position"),r}function Dr(t,e,n,r,i){var o=r-1;if("auto"!==e){var a=new kt(t,e,n,r,i);n.contexts.splice(o,0,a),n.children.splice(n.children.indexOf(t),1),n=a}}function Mr(t,e,n,r,i){return new we(t,n,e,r,i)}function zr(t,e){var n={};return Object.keys(t).forEach((function(r){t[r]&&(n[r]=function(i){var o=new cr(i),a=e?t[r]+"Top":t[r];return o.getValue(a)})})),n}function Br(t,e,n){return t.map((function(t){var r=e(t);return r&&n(r)?t.children.concat(Br(t.children,e,n)):t.children}))}function Fr(t){return new Ne(t)}var Vr={};function Gr(t){if(Vr[t])return Promise.resolve(Vr[t]);var e=new Image;return Vr[t]=new Promise((function(n,r){e.onload=function(){n(e)},e.onerror=r,e.src=t,e.complete===!0&&n(e)}))}var Ur=function(t){var e,n,r;this.promise=new Promise((function(t,i){e=t,n=i})),r=this,t.then(e,n),this.resolve=e,this.reject=n,this.then=this.promise.then.bind(this.promise),this.catch=this.promise.catch.bind(this.promise)};function Wr(t){var e=t.split(",");return 1===e.length?Promise.resolve(new Response(d(h(e[0])),{headers:{"Content-Type":"image/jpeg"}})):Promise.reject("Only single base64 images are supported for cors")}var Hr=function(t,e){var n,r,i;this.canvas=t,this.ctx=t.getContext("2d"),this.options=e,this.taintCtx=document.createElement("canvas").getContext("2d"),this.width=e.width||t.width,this.height=e.height||t.height,this.images=n,this.svgs=r,this.svgsInCanvas=i,this.fontMetrics=new dt,this.font=null,this.text=null,this.images=new pn,this.svgs=new pn};Hr.prototype.test=function(){},Hr.prototype.clip=function(t,e,n){return this.ctx.save(),t.forEach((function(t){var n=e.left,r=e.top;this.path([new F(n+t.left,r+t.top),new F(n+t.left+t.width,r+t.top),new F(n+t.left+t.width,r+t.top+t.height),new F(n+t.left,r+t.top+t.height)])})),n(),this.ctx.restore()},Hr.prototype.drawImage=function(t,e,n,r,i,o,a,c,s){this.taintCtx.drawImage(t,e,n,r,i,o,a,c,s)},Hr.prototype.drawShape=function(t,e){this.ctx.save(),this.shape(t),this.ctx.fillStyle=e,this.ctx.fill(),this.ctx.restore()},Hr.prototype.fill=function(t){this.ctx.save(),this.ctx.fillStyle=t,this.ctx.fill(),this.ctx.restore()},Hr.prototype.shape=function(t){return this.ctx.beginPath(),t.forEach((function(t,e){"moveTo"===t.type?this.ctx.moveTo(t.x,t.y):this.ctx.lineTo(t.x,t.y)},this)),this.ctx.closePath(),this},Hr.prototype.path=function(t){return this.ctx.beginPath(),t.forEach((function(t){t instanceof F?this.ctx.rect(t.x,t.y,t.w,t.h):this.ctx.moveTo(t.x,t.y)})),this},Hr.prototype.renderRepeat=function(t,e,n){this.ctx.save(),this.fill(this.ctx.createPattern(this.resizeImage(t,n),e)),this.ctx.restore()},Hr.prototype.resizeImage=function(t,e){if(t.width===e.width&&t.height===e.height)return t;var n,r=document.createElement("canvas");return r.width=e.width,r.height=e.height,n=r.getContext("2d"),n.drawImage(t,0,0,t.width,t.height,0,0,e.width,e.height),r},Hr.prototype.renderBackgroundImage=function(t,e,n){var r=this;e.forEach((function(i){var o=i;switch(o.method){case"image":var a=r.images.get(o.args[0]);a?r.renderBackgroundRepeating(t,a,o):console.log("Error loading background-image",o.args[0]);break;case"linear-gradient":var c=new hn(o.args[0]);c.color=r.ctx.createLinearGradient(0,0,t.width,t.height),c.colorStops.forEach((function(t){c.color.addColorStop(t.stop,new Ne(t.color.value).toString())})),r.rectangle(0,0,t.width,t.height,c);break;case"color":r.rectangle(0,0,t.width,t.height,new Ne(o.args[0]))}}))},Hr.prototype.renderBackgroundRepeating=function(t,e,n){var r,i,o=n.args.slice(1,3),a=n.args[3],c=n.args[4],s={width:t.width,height:t.height};r=Tn(e,s,a,t.width,t.height),i=function(t,e,n,r,i){var o={top:0,left:0,width:i.width,height:i.height},a={width:0,height:0};switch(e[1]){case"contain":e[0]/e[1]>n[0]/n[1]?a.width=n[0]:a.height=n[1];break;case"cover":e[0]/e[1]<n[0]/n[1]?a.width=n[0]:a.height=n[1];break;default:a.width=e[0],a.height=e[1]}switch(t[0]){case"right":o.left=r.width-a.width;break;case"center":o.left=r.width/2-a.width/2}switch(t[1]){case"bottom":o.top=r.height-a.height;break;case"center":o.top=r.height/2-a.height/2}return o}(c,s,r,0,t),this.renderRepeat(e,o,i)},Hr.prototype.renderBorders=function(t,e){this.ctx.save(),this.path([new F(e.left,e.top,e.width,e.height)]),this.ctx.restore()};var jr=/^([a-z-]*)\s*([^]*)$/i;var Xr=function(t){return Array.prototype.slice.call(t)};function $r(t){for(var e=[],n=0;n<t.length;n++)e=e.concat(function(t){var e=t.match(jr);if(e)return{name:e[1],value:e[2]}}(t[n]));return e}var Yr,qr,Zr,Kr=function(){this.inline=null,this.root=null},Jr=function(){};function Qr(){return document.implementation.createHTMLDocument("")}var ti=function(t,e,n){this.node=t,this.parent=e,this.x=n.x,this.y=n.y,this.width=n.width,this.height=n.height,this.cache={}};var ei=function(t){var e,n=t.match(Hn);return n?(e={type:"function",name:n[1],value:n[2]},e.value.split(",").forEach((function(t){t.match(Hn)}))):e={type:"value",name:t,value:t}},ni=function(t){this.value=t};function ri(t){for(var e=0,n=0;n<t.length;n++)e+=t[n].width;return e}function ii(t){var e=new ni(t);return t.match(/^((?![a-z])\s*|none|inherit|initial)$/i)?{type:"unparsed",value:t}:t.match(Fe)?{type:"color",value:t}:(e=t.match(Hn))?{type:"function",name:e[1],value:e[2]}:{type:"keyword",value:t}}function oi(t,e){var n=ii(e);switch(n.type){case"color":t.backgroundColor=e}}var ai=function(t){return"auto"!==t?parseInt(t,10):0};function ci(t){var e,n,r,i=[],o=t.split(" "),a=o[0],c={};for(n=0;n<o.length;n++){var s=o[n];(r=s.match(si))?c.color=r[1]:(e=s.match(li))&&i.push({width:parseInt(e[1],10),style:e[2]})}return c.borders=i,c}var si=/^((?:rgb|rgba)\(\d{1,3},\s*\d{1,3},\s*\d{1,3}(?:,\s*\d{1,3})?\))/,li=/^(\d+)px\s(\w+)$/;function ui(t,e,n,r){return new z(t,e,n,r)}var fi=function(t){return new pi(t)},pi=function(t){this.node=t,this.style=window.getComputedStyle(t,null)};pi.prototype.getValue=function(t){return this.style.getPropertyValue(t)},pi.prototype.getList=function(t){var e=this.getValue(t);return e?e.split(","):[]},pi.prototype.getValues=function(t){for(var e=this.getList(t),n=[],r=0;r<e.length;r++)n.push(new me(e[r]));return n};var hi=["background-clip","background-origin","background-size"];function di(t){var e,n=null,r=null,i=null;return e=function(t){var e=new fi(t),n=[],r={clip:e.getValue("background-clip"),origin:e.getValue("background-origin"),size:e.getValue("background-size")};return r.image=e.getList("background-image").map((function(t){return e.parseImage(t)})),r.position=e.getList("background-position"),r.repeat=e.getList("background-repeat"),r.color=e.getValue("background-color"),r.blend=e.getList("background-blend-mode"),r}(t),e.color&&"transparent"!==e.color&&(n={method:"color",args:[e.color]}),e.image&&"none"!==e.image[0]&&(i=e.image.map((function(t,n){var i={method:null,args:[]};return"url"===t.method?i={method:"image",args:[t.value,e.position[n],e.repeat[n],e.size[n],e.clip[n],e.origin[n]]}:"linear-gradient"===t.method&&(i={method:t.method,args:[t.value]}),i}))),e.blend&&"normal"!==e.blend[0]&&(r={method:"blend",args:e.blend}),{color:n,image:i,blend:r}}function gi(t,e){return{node:t,zindex:e?new In(t).cssInt("z-index"):0,children:[]}}function mi(t){for(var e=new gi(t.node),n=0;n<t.children.length;n++)e.children.push(mi(t.children[n]));return e}var vi=function(t,e){this.code=t,this.message=e};vi.prototype.toString=function(){return this.code+": "+this.message};var yi,bi,wi,xi,Si=0,ki=function(t,e,n){return new vi(t,e,n)};var Ci,Ei;function Ti(t,e){return t.left+e.borderLeftWidth+e.paddingLeft}function Oi(t,e){return t.top+e.borderTopWidth+e.paddingTop}function Li(t,e){return t.width-e.borderLeftWidth-e.borderRightWidth-e.paddingLeft-e.paddingRight}function Ii(t,e){return t.height-e.borderTopWidth-e.borderBottomWidth-e.paddingTop-e.paddingBottom}function Ri(t,e){for(var n,r=[];null!==(n=t.parent);)r.push(n),t=n;return r}var Ni,Pi,Ai=function(t){this.value=t};Ai.prototype.isRemaining=function(){return"auto"===this.value},Ai.prototype.isNumber=function(){return!isNaN(this.value)},Ai.prototype.isPercentage=function(){return"%"===this.value.substr(-1)};var Di=["border-top-width","border-right-width","border-bottom-width","border-left-width"],Mi=function(t){var e,n,r,i=t.split(" ");if(1===i.length)e=n=r=new Ai(i[0]);else{if(2!==i.length)throw new Error("Invalid border-width value '"+t+"'");e=new Ai(i[0]),n=r=new Ai(i[1])}return[e,n,r]};function zi(t,e,n,r,i){var o=r-1;if("auto"!==e){var a=new kt(t,e,n,r,i);n.contexts.splice(o,0,a),n.children.splice(n.children.indexOf(t),1),n=a}}function Bi(t){var e={};return Object.keys(t).forEach((function(n){e[n]=function(r){return new cr(r).getValue(t[n])}})),e}function Fi(t,e,n,r,i,o){var a={width:i,height:o};"auto"===n?r=function(t,e){var n={width:0,height:0};return n.width=Math.max(t.width,e.width),n.height=Math.max(t.height,e.height),n}(r,a):a={width:r.width,height:r.height};var c,s,l=Tn(t,r,n,i,o);return c=function(t,e,n,r,i){var o={top:0,left:0,width:i.width,height:i.height},a={width:e,height:n};switch(t[0]){case"right":o.left=r.width-a.width;break;case"center":o.left=(r.width-a.width)/2}switch(t[1]){case"bottom":o.top=r.height-a.height;break;case"center":o.top=(r.height-a.height)/2}return o}(e,r.width,r.height,l,a),{position:s={left:l.left+c.left,top:l.top+c.top,width:r.width,height:r.height},size:r}}var Vi,Gi=function(t,e){this.width=t,this.height=e,this.left=0,this.top=0},Ui=function(t){this.src=t,this.image=null,this.promise=null},Wi=["background-image","background-origin","background-position","background-repeat","background-size"],Hi=function(t,e){this.node=t,this.image=e};function ji(t,e){var r={};return Object.keys(e).forEach((function(i){var o=n[i];r[i]=void 0!==o?o:t[i]})),r}function Xi(t,e){return{image:e,repeat:t.repeat,position:t.position,size:t.size}}function $i(t,e,n){return{r:t.r,g:t.g,b:t.b,a:e*t.a}}var Yi=/^([a-zA-Z-]*)\s*([^]*)$/;function qi(t){var e=t.match(Yi);return e?{name:e[1],value:e[2]}:null}function Zi(t){var e=[],n=t.matchAll(Ki);if(n)for(var r=0,i=n.length;r<i;r++)e.push(n[r][0]);return e}var Ki=new RegExp("url\\((?!['\"]?data:)(?!['\"]?#)","g"),Ji=function(t,e){this.node=t,this.parent=e,this.style=new fi(t),this.zindex=this.style.getValue("z-index"),this.isPositioned=this.style.getValue("position"),this.isFloating=this.style.getValue("float"),this.opacity=this.style.getValue("opacity")},Qi=function(t,e){this.node=t,this.parent=e,this.style=new fi(t),this.zindex=this.style.getValue("z-index")},to=["background-clip","background-color","background-image","background-origin","background-position","background-repeat","background-size"],eo=function(t){var e,n,r,i,o,a=new fi(t),c={};for(c.clip=a.getValue("background-clip"),c.origin=a.getValue("background-origin"),c.size=a.getValues("background-size"),c.image=a.getValues("background-image"),c.position=a.getValues("background-position"),c.repeat=a.getValues("background-repeat"),c.color=a.getValue("background-color"),n=0;n<c.image.length;n++)e=c.image[n],r=c.position[n]||"0% 0%",i=c.repeat[n]||"repeat",o=c.size[n]||"auto";return c},no={};function ro(t,e,n,r){return new z(t,e,n,r)}var io=function(t){return window.getComputedStyle(t,e).display};function oo(t,e,n){this.node=t,this.text=e,this.bounds=n}var ao=function(t,e,n){return new oo(t,e,n)};function co(t,e,n){var r=window.getComputedStyle(t,null);return parseInt(r.getPropertyValue(e),10)}function so(t,e,n,r,i){var o=i-1;if("auto"!==e){var a=new kt(t,e,n,r,i);n.contexts.splice(o,0,a),n.children.splice(n.children.indexOf(t),1),n=a}}function lo(t){return new In(t).bounds()}var uo="2.0.0-alpha.1";function fo(t,e){var n,r,i,o=or(t);if(!o)return Promise.reject("Invalid element specified");var a=e||{},c=a.logging,s=void 0===c||c,l=a.onrendered,f=a.scale,p=void 0===f?1:f,h=a.canvas,d=a.width,g=a.height,m=window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft,v=window.scrollY||document.documentElement.scrollTop||document.body.scrollTop;i={logging:s,canvas:h,onrendered:l,scale:p,width:d,height:g,scrollX:m,scrollY:v};var y=h?new Hr(h,i):new Hr(d||o.width,g||o.height,i);return n=gr.create(o),r=function(t,e,n,r){return new Promise((function(i){var o=function(t,e,n,r){return function(i){e(t,i).then((function(t){return function(t,e,n){var r=new dr(t,e,n);return e.render(r),Promise.resolve(r.canvas)}(0,t,e)})).then(n,r)}}(y,t,i,i);new dn(y,t.options).render(t,o)}))}(n,y),r.then((function(t){return"function"==typeof l&&l(t),t}))}fo.Canvas=function(t,e){return(e=e||{}).canvas=t,fo(null,e)},fo.Promise=window.Promise;var po=function(t,e){return function(){var n=Array.prototype.slice.call(arguments,0);return new fo.Promise((function(r,i){"function"==typeof n[0]?t.apply(e,n.concat([r,i])):i(new Error("Invalid argument passed to "+n))}))}},ho=function(){return document.implementation.createHTMLDocument("")},go=function(t){var e={};return Object.keys(t).forEach((function(n){e[n]=function(r){return new cr(r).getValue(t[n])}})),e},mo=function(t,e){return{get:function(t,e){return this.data[t]}}};function vo(t,e,n,r,i){var o=Math.min(t.left+t.width,n.left+n.width),a=Math.min(t.top+t.height,n.top+n.height),c=Math.max(t.left,n.left),s=Math.max(t.top,n.top);return new de(c,s,o-c,a-s)}function yo(t){return{top:t.top,left:t.left,width:t.width,height:t.height}}function bo(t,e){for(var n=0;n<t.length;n++)if(t[n].node===e)return t[n]}var wo=function(t,e){this.node=t,this.text=e,this.bounds=null},xo=function(t,e,n,r){return new wo(t,e,n,r)};function So(t,e){for(var n=t.split(" "),r={value:n[0],unit:null},i=1;i<n.length;i++)r.unit=n[i];return r}var Co=function(t,e,n){this.stack=t,this.borders=e,this.clip=n};function Eo(t){return function(e,n){var r=window.getComputedStyle(e,null);return parseInt(r.getPropertyValue(t),10)}}function To(t){return new In(t).cssInt(t)}var Oo=function(t,e,n,r){this.left=t,this.top=e,this.width=n,this.height=r};Oo.prototype.add=function(t,e,n,r){this.left+=t,this.top+=e,this.width+=n,this.height+=r};var Lo,Io=function(t,e){this.value=t,this.unit=e};Io.prototype.isPercentage=function(){return"%"===this.unit},Io.prototype.isPixel=function(){return"px"===this.unit},Io.prototype.getPixelValue=function(t){return this.isPixel()?parseInt(this.value,10):this.isPercentage()?t*(parseInt(this.value,10)/100):0};var Ro=function(t){return new Io(t.substr(0,t.length-2),t.substr(-2))},No=function(t,e){var n,r,i,o;switch(t.length){case 1:n=r=i=o=Ro(t[0]);break;case 2:n=i=Ro(t[0]),r=o=Ro(t[1]);break;case 3:n=Ro(t[0]),r=o=Ro(t[1]),i=Ro(t[2]);break;default:n=Ro(t[0]),r=Ro(t[1]),i=Ro(t[2]),o=Ro(t[3])}return this.topLeft=n,this.topRight=r,this.bottomRight=i,this.bottomLeft=o},Po=function(t){var e=t.split(" ");return new No(e)},Ao=function(t){var e;this.width=t.width,this.height=t.height,this.zindex=t.zindex,this.opacity=t.opacity,this.background=t.background,this.borders=(e={top:{width:0,color:new Ne("transparent")},right:{width:0,color:new Ne("transparent")},bottom:{width:0,color:new Ne("transparent")},left:{width:0,color:new Ne("transparent")}},["top","right","bottom","left"].forEach((function(n){e[n].width=t[n].width,e[n].color=t[n].color})),e),this.borderRadius=t.borderRadius.map((function(e){return e.getPixelValue(Math.min(t.width,t.height))}))};Ao.prototype.getBorder=function(t,e){return e(t).split(" ").map((function(t){return t}))};var Do=function(t,e){this.node=t,this.text=e,this.bounds=null},Mo=function(t,e,n,r){return new Do(t,e,n,r)},zo=function(t){return new fi(t).getValue(t)};function Bo(t,e){return{color:new Ne(e[1]),width:parseInt(e[0],10)}}function Fo(t,e,n){return new Oo(t,e,n.width,n.height)}function Vo(t,e,n){return{left:e.left+n.left,top:e.top+n.top,width:t.width,height:t.height}}var Go,Uo=function(t,e,n){this.node=t,this.text=e,this.bounds=n},Wo=function(t,e,n,r){return new Uo(t,e,n,r)};function Ho(t,e){var n=t.split(" ");return n.length>2?{x:parseInt(n[0],10),y:parseInt(n[1],10),z:parseInt(n[2],10)}:{x:parseInt(n[0],10),y:parseInt(n[1]||n[0],10)}}function jo(t,e,n){return new Ao(t,e,n)}var Xo,$o=["border-top-left-radius","border-top-right-radius","border-bottom-right-radius","border-bottom-left-radius"],Yo=function(){this.x=0,this.y=0},qo=function(t){Yo.call(this,0,0),this.type=t};(qo.prototype=Object.create(Yo.prototype)).constructor=qo;var Zo=function(t,e){Yo.call(this,t,e)};(Zo.prototype=Object.create(Yo.prototype)).constructor=Zo;var Ko=function(t,e){Yo.call(this,t,e)};(Ko.prototype=Object.create(Yo.prototype)).constructor=Ko;var Jo=function(t,e,n){Yo.call(this,0,0),this.c1=t,this.c2=e,this.c3=n};(Jo.prototype=Object.create(Yo.prototype)).constructor=Jo;var Qo,ta=function(t,e,n,r,i,o){this.topLeft=t,this.topRight=e,this.bottomRight=n,this.bottomLeft=r,this.path=this.getPath(t,e,n,r,i,o)};function ea(t,e){return Math.sqrt(Math.pow(t.x-e.x,2)+Math.pow(t.y-e.y,2))}function na(t,e){return 180*Math.atan2(e.y-t.y,e.x-t.x)/Math.PI}ta.prototype.getPath=function(t,e,n,r,i,o){var a=Math.round,c=this.topLeft,s=this.topRight,l=this.bottomRight,u=this.bottomLeft,f=a(i.left),p=a(i.top),h=a(i.width),d=a(i.height);this.path=[new Zo(f,p+c),new Zo(f+h-s,p),new Jo(new Yo(f+h-s+s/2,p),new Yo(f+h,p+s/2),new Yo(f+h,p+s)),new Zo(f+h,p+d-l),new Jo(new Yo(f+h,p+d-l+l/2),new Yo(f+h-l+l/2,p+d),new Yo(f+h-l,p+d)),new Zo(f+u,p+d),new Jo(new Yo(f+u-u/2,p+d),new Yo(f,p+d-u+u/2),new Yo(f,p+d-u)),new Zo(f,p+c),new Jo(new Yo(f,p+c-c/2),new Yo(f+c-c/2,p),new Yo(f+c,p))];var g=na({x:f,y:p+c},{x:f+h,y:p+c});return this.path},ta.prototype.draw=function(t){var e=this.path,n=0;for(t.beginPath(),t.moveTo(e[0].x,e[0].y);n<e.length;n++){var r=e[n],i=e[n+1]||e[0];r instanceof Zo?t.lineTo(i.x,i.y):t.bezierCurveTo(r.c1.x,r.c1.y,r.c2.x,r.c2.y,r.c3.x,r.c3.y)}t.closePath()};var ra=function(t){return"auto"!==t?parseInt(t,10):0};function ia(t,e){return{node:t,zindex:e?ra(new In(t).css("z-index")):0,children:[]}}function oa(t,e,n){return{width:t,height:e,color:n}}function aa(t,e){return{node:t,parent:e,style:new cr(t),zindex:new ar(t).getValue("z-index"),children:[],bounds:null,clip:null}}var ca=["border-top-style","border-right-style","border-bottom-style","border-left-style"],sa=function(t,e,n){var r,i,o,a,c=n;return r=e.top-t.top,i=e.right-t.right,o=e.bottom-t.bottom,a=e.left-t.left,{top:c?Math.max(r,0):r,right:c?Math.min(i,0):i,bottom:c?Math.min(o,0):o,left:c?Math.max(a,0):a}},la=function(t,e){this.width=t,this.height=e,this.left=0,this.top=0};la.prototype.add=function(t,e,n,r){this.left+=t,this.top+=e,this.width+=n,this.height+=r};var ua=function(t,e,n){la.call(this,t,e),this.color=n};function fa(t){return t.charAt(0).toUpperCase()+t.slice(1)}ua.prototype=Object.create(la.prototype);var pa="2.0.0-alpha.1";function ha(t,e){var n,r,i,o=or(t);if(!o)return Promise.reject("Invalid element specified");var a=e||{},c=a.logging,s=void 0===c||c,l=a.onrendered,f=a.scale,p=void 0===f?1:f,h=a.canvas,d=a.width,g=a.height,m=a.x,v=void 0===m?o.ownerDocument.defaultView.pageXOffset:m,y=a.y,b=void 0===y?o.ownerDocument.defaultView.pageYOffset:y,w=a.scrollX,x=void 0===w?o.ownerDocument.defaultView.scrollX:w,S=a.scrollY,k=void 0===S?o.ownerDocument.defaultView.scrollY:S,C=a.windowWidth,E=void 0===C?o.ownerDocument.defaultView.innerWidth:C,T=a.windowHeight,O=void 0===T?o.ownerDocument.defaultView.innerHeight:T;i={logging:s,canvas:h,onrendered:l,scale:p,width:d,height:g,x:v,y:b,scrollX:x,scrollY:k,windowWidth:E,windowHeight:O};var L=h?new Hr(h,i):new Hr(d||o.offsetWidth,g||o.offsetHeight,i);return(r=function(t,e,n,r){return new Promise((function(i){var o=function(t,e,n,r){return function(i){e(t,i).then((function(t){return function(t,e,n){var r=new dr(t,e,n);return e.render(r),Promise.resolve(r.canvas)}(0,t,e)})).then(n,r)}}(L,t,i,i);new dn(L,t.options).render(t,o)}))}((n=new ar(o)),L)).then((function(t){return"function"==typeof l&&l(t),t}))}return ha.Canvas=function(t,e){return(e=e||{}).canvas=t,ha(null,e)},ha.Promise=window.Promise,ha;var da=function(t){this.value=t};function ga(t){var e=t.match(Hn);return e?new da(e[2]):null}var ma=function(){function t(t){this._options=t,this.window=window,this.Promise=t.Promise||Promise,this.execute=this.execute.bind(this)},Ca=function(t,e,n){return t+e>n?t-e:0};ma.prototype.execute=function(t,e,n,r){var i,o,a,c=this;return this.Promise.resolve(e.map((function(t){var e=t.slice(0);return e.unshift(e[0].x,e[0].y,e[1].x,e[1].y),e}))).then((function(e){var s=t.width,l=t.height,u=new et(s,l),f=new et(s,l),p=new et(s,l);o=Ca(r.x,s,n.width),a=Ca(r.y,l,n.height);for(var h=0;h<s;h++)for(var d=0;d<l;d++)i=t.getPixel(h,d),u.set(h,d,i),f.set(h,d,i);return c.Promise.resolve({canvas:t,srcCanvas:u,destCanvas:f,colors:p,width:s,height:l,offsetX:o,offsetY:a,curves:e})}))};var Ea=function(t){var e=this;this.storage=t,this.get=function(t){var n=e.storage.indexOf(t);return-1===n?null:e.storage[n]}},Ta=function(t,e){this.src=t,this.image=null,this.promise=e?new Promise((function(e,n){var r=new Image;r.onload=function(){this.image=r,e(r)}.bind(this),r.onerror=n,r.src=t,r.complete===!0&&(this.image=r,e(r))}.bind(this))):this.fromBlob(t)};Ta.prototype.fromBlob=function(t){var e=this;return new Promise((function(n,r){var i=new FileReader;i.onload=function(r){e.image=new Image,e.image.onload=function(){n(e.image)},e.image.src=r.target.result},i.readAsDataURL(t)}))},Oa=function(t){return function(e,n){var r=window.getComputedStyle(e,null);return parseInt(r.getPropertyValue(t),10)}};function La(t,e){return{node:t,zindex:e?Oa(new In(t).css("z-index")):0,children:[]}};function Ia(t,e,n,r,i){var o=i-1;if("auto"!==e){var a=new xe(t,e,n,r,i);n.contexts.splice(o,0,a),n.children.splice(n.children.indexOf(t),1),n=a}}var Ra=function(t,e,n,r,i,o){this.node=t,this.parent=e,this.style=new fi(t),this.zindex=this.style.getValue("z-index"),this.isPositioned=this.style.getValue("position"),this.isFloating=this.style.getValue("float"),this.opacity=this.style.getValue("opacity")};function Na(t){return t.charAt(0).toUpperCase()+t.slice(1)}var Pa=function(t){this.value=t};function Aa(t){var e=t.match(Hn);return e?new Pa(e[2]):null}var Da=function(){function t(t,e,n){var r=this;this._options=t,this.window=e,this.document=n,this.Promise=t.Promise||Promise,this.requestAnimationFrame=window.requestAnimationFrame.bind(window),this.setTimeout=window.setTimeout.bind(window),this.nodes=new hr(t.ignoreElements),this.fontMetrics=new dt,this.images=new pn,this.svgs=new pn,this.cleaners=[],this.options=t,this.render=this.render.bind(this),this.body=n.body,this.parse=this.parse.bind(this)}return t.prototype.render=function(t,e,n,r){var i=this;return this.run(t,e,n,r).then((function(o){return i.document.body.removeChild(o),new Se(e)})).catch((function(t){throw t}))},t.prototype.run=function(t,e,n,r){var i=this.createContainer(n,r),o=this.createClone(t,i,n);return this.inlineFormatting(o),this.parse(o,t).then((function(t){return i}))},t.prototype.createContainer=function(t,e){var n=this.document.createElement("div");return n.id="html2canvas-container",n.style.visibility="hidden",n.style.position="absolute",n.style.left="-10000px",n.style.top="0px",n.style.border="0",n.width=t+"px",n.height=e+"px",this.document.body.appendChild(n),n},t.prototype.createClone=function(t,e,n){var r=t.cloneNode(!0);return e.appendChild(r),r},t.prototype.inlineFormatting=function(t){var e=this;Array.from(t.querySelectorAll("*")).forEach((function(t){e.inlineStyle(t)}))},t.prototype.inlineStyle=function(t){var e=t.ownerDocument.defaultView.getComputedStyle(t,null),n=y(e);t.setAttribute("style",Object.keys(n).map((function(t){return t+" : "+n[t]})).join("; "))},t.prototype.parse=function(t,e){var n=this,r=this.nodes.create(e);return this.images.ready.then((function(){return function e(r){var i=r.childNodes;Array.from(i).forEach((function(i){var o=1===i.nodeType&&!n.options.ignoreElements(i),a=3===i.nodeType;if(o||a){var c=r.create(i);if(o){n.images.parse(c),e(c)}else if(a){n.images.loadText(c)}}}));return r}(r)}))},t}(),Ma=function(t,e){var n=or(t);if(!n)return Promise.reject("Invalid element specified");var r=e||{},i=r.logging,o=void 0===i||i,a=r.onrendered,c=r.scale,s=void 0===c?1:c,l=r.canvas,u=r.width,f=r.height,p=r.x,h=void 0===p?window.pageXOffset:p,d=r.y,g=void 0===d?window.pageYOffset:g,m=r.scrollX,v=void 0===m?window.scrollX:m,y=r.scrollY,b=void 0===y?window.scrollY:b,w=r.windowWidth,x=void 0===w?window.innerWidth:w,S=r.windowHeight,k=void 0===S?window.innerHeight:k,C={logging:o,canvas:l,onrendered:a,scale:s,width:u,height:f,x:h,y:g,scrollX:v,scrollY:b,windowWidth:x,windowHeight:k};return new Promise((function(t){var e=new Da(C,window,document),r=l?new Se(l):new Se(u||n.offsetWidth,f||n.offsetHeight);e.render(n,r.canvas,u||n.offsetWidth,f||n.offsetHeight).then((function(e){var n=new dr(e,r.canvas,C),i=new Pn(n.getZIndex(0)).getNonPositioned();return n.render(i),Promise.resolve(n.canvas)})).then((function(e){"function"==typeof a&&a(e),t(e)})).catch((function(t){throw new Error(t)}))}))};Ma.Canvas=function(t,e){return(e=e||{}).canvas=t,Ma(null,e)},Ma.Promise=window.Promise;var za="1.0.0-rc.4",Ba=function(t,e,n){return t+e>n?t-e:0},Fa=function(t,e,n,r,i,o){this.node=t,this.parent=e,this.style=new fi(t),this.zindex=this.style.getValue("z-index"),this.isPositioned=this.style.getValue("position"),this.isFloating=this.style.getValue("float"),this.opacity=this.style.getValue("opacity")};function Va(t){return function(e,n){return window.getComputedStyle(e,null).getPropertyValue(t)}}var Ga,Ua=function(){},Wa={},Ha=function(t){return function(e,n){return window.getComputedStyle(e,null).getPropertyValue(t)}},ja=function(t){var e,n=t.match(Hn);return n?(e={type:"function",name:n[1],value:n[2]},e.value.split(",").forEach((function(t){t.match(Hn)}))):e={type:"value",name:t,value:t}},Xa=function(t,e){this.code=t,this.message=e};function $a(t,e){return{node:t,zindex:e?Ha(new In(t).css("z-index")):0,children:[]}}Xa.prototype.toString=function(){return this.code+": "+this.message};var Ya,qa=0,Za=function(){this.x=0,this.y=0},Ka=function(){},Ja=function(t){Za.call(this,0,0),this.type=t};(Ja.prototype=Object.create(Za.prototype)).constructor=Ja;var Qa=function(t,e){Za.call(this,t,e)};(Qa.prototype=Object.create(Za.prototype)).constructor=Qa;var tc=function(t,e){Za.call(this,t,e)};(tc.prototype=Object.create(Za.prototype)).constructor=tc;var ec=function(t,e,n){Za.call(this,0,0),this.c1=t,this.c2=e,this.c3=n};(ec.prototype=Object.create(Za.prototype)).constructor=ec;var nc,rc=function(t,e,n,r,i,o){this.topLeft=t,this.topRight=e,this.bottomRight=n,this.bottomLeft=r,this.path=this.getPath(t,e,n,r,i,o)};function ic(t,e){return Math.sqrt(Math.pow(t.x-e.x,2)+Math.pow(t.y-e.y,2))}function oc(t,e){return 180*Math.atan2(e.y-t.y,e.x-t.x)/Math.PI}rc.prototype.getPath=function(t,e,n,r,i,o){var a=Math.round,c=this.topLeft,s=this.topRight,l=this.bottomRight,u=this.bottomLeft,f=a(i.left),p=a(i.top),h=a(i.width),d=a(i.height);this.path=[new Qa(f,p+c),new Qa(f+h-s,p),new ec(new Za(f+h-s+s/2,p),new Za(f+h,p+s/2),new Za(f+h,p+s)),new Qa(f+h,p+d-l),new ec(new Za(f+h,p+d-l+l/2),new Za(f+h-l+l/2,p+d),new Za(f+h-l,p+d)),new Qa(f+u,p+d),new ec(new Za(f+u-u/2,p+d),new Za(f,p+d-u+u/2),new Za(f,p.y-u)),new Qa(f,p+c),new ec(new Za(f,p+c-c/2),new Za(f+c-c/2,p),new Za(f+c,p))];var g=oc({x:f,y:p+c},{x:f+h,y:p+c});return this.path},rc.prototype.draw=function(t){var e=this.path,n=0;for(t.beginPath(),t.moveTo(e[0].x,e[0].y);n<e.length;n++){var r=e[n],i=e[n+1]||e[0];r instanceof Qa?t.lineTo(i.x,i.y):t.bezierCurveTo(r.c1.x,r.c1.y,r.c2.x,r.c2.y,r.c3.x,r.c3.y)}t.closePath()};var ac=function(t){var e=t.match(Hn);return e?new ja(e[2]):null},cc=function(t,e,n,r,i,o){var a=Math.min(t.left+t.width,n.left+n.width),c=Math.min(t.top+t.height,n.top+n.height),s=Math.max(t.left,n.left),l=Math.max(t.top,n.top);return new de(s,l,a-s,c-l)},sc=function(t){function e(t,e,n){var r;this._options=t,this.window=e,this.document=n,this.Promise=t.Promise||Promise,this.requestAnimationFrame=window.requestAnimationFrame.bind(window),this.setTimeout=window.setTimeout.bind(window),this.nodes=new hr(t.ignoreElements),this.fontMetrics=new dt,this.images=new pn,this.svgs=new pn,this.cleaners=[],this.options=t,this.render=this.render.bind(this),this.body=n.body,this.parse=this.parse.bind(this)}return e.prototype.render=function(t,e,n,r){var i=this;return this.run(t,e,n,r).then((function(o){return i.document.body.removeChild(o),new Se(e)})).catch((function(t){throw t}))},e.prototype.run=function(t,e,n,r){var i=this.createContainer(n,r),o=this.createClone(t,i,n);return this.inlineFormatting(o),this.parse(o,t).then((function(t){return i}))},e.prototype.createContainer=function(t,e){var n=this.document.createElement("div");return n.id="html2html2canvas-container",n.style.visibility="hidden",n.style.position="absolute",n.style.left="-10000px",n.style.top="0px",n.style.border="0",n.width=t+"px",n.height=e+"px",this.document.body.appendChild(n),n},e.prototype.createClone=function(t,e,n){var r=t.cloneNode(!0);return e.appendChild(r),r},e.prototype.inlineFormatting=function(t){var e=this;Array.from(t.querySelectorAll("*")).forEach((function(t){e.inlineStyle(t)}))},e.prototype.inlineStyle=function(t){var e=t.ownerDocument.defaultView.getComputedStyle(t,null),n=y(e);t.setAttribute("style",Object.keys(n).map((function(t){return t+" : "+n[t]})).join("; "))},e.prototype.parse=function(t,e){var n=this,r=this.nodes.create(e);return this.images.ready.then((function(){return function e(r){var i=r.childNodes;Array.from(i).forEach((function(i){var o=1===i.nodeType&&!n.options.ignoreElements(i),a=3===i.nodeType;if(o||a){var c=r.create(i);if(o){n.images.parse(c),e(c)}else if(a){n.images.loadText(c)}}}));return r}(r)}))},e}(),lc=function(t,e){var n=or(t);if(!n)return Promise.reject("Invalid element specified");var r=e||{},i=r.logging,o=void 0===i||i,a=r.onrendered,c=r.scale,s=void 0===c?1:s,l=r.canvas,u=r.width,f=r.height,p=r.x,h=void 0===p?window.pageXOffset:p,d=r.y,g=void 0===d?window.pageYOffset:g,m=r.scrollX,v=void 0===m?window.scrollX:m,y=r.scrollY,b=void 0===y?window.scrollY:b,w=r.windowWidth,x=void 0===w?window.innerWidth:x,S=r.windowHeight,k=void 0===S?window.innerHeight:k,C={logging:o,canvas:l,onrendered:a,scale:s,width:u,height:f,x:h,y:g,scrollX:v,scrollY:b,windowWidth:x,windowHeight:k};return new Promise((function(t){var e=new sc(C,window,document),r=l?new Se(l):new Se(u||n.offsetWidth,f||n.offsetHeight);e.render(n,r.canvas,u||n.offsetWidth,f||n.offsetHeight).then((function(e){var n=new dr(e,r.canvas,C),i=new Pn(n.getZIndex(0)).getNonPositioned();return n.render(i),Promise.resolve(n.canvas)})).then((function(e){"function"==typeof a&&a(e),t(e)})).catch((function(t){throw new Error(t)}))}))};lc.Canvas=function(t,e){return(e=e||{}).canvas=t,lc(null,e)},lc.Promise=window.Promise,lc})();
+      /* html2canvas 1.4.1 END OF EMBEDDED LIBRARY */
+    </script>
+    <style>
+        /* --- المتغيرات الرئيسية للتصميم --- */
+        :root {
+            --primary-color: #2c3e50; /* كحلي غامق (Military Blue) */
+            --secondary-color: #34495e; /* كحلي أفتح */
+            --accent-color: #bdc3c7; /* رمادي فاتح */
+            --text-color: #ecf0f1; /* أبيض مائل للرمادي */
+            --success-color: #27ae60; /* أخضر للنجاح */
+            --danger-color: #c0392b; /* أحمر للخطر */
+            --warning-color: #f39c12; /* برتقالي للتحذير */
+            --info-color: #3498db; /* أزرق للمعلومات */
+            --font-size-base: 20px; /* حجم الخط الأساسي الافتراضي، مكبر */
+            --bg-color: #1e272e; /* لون خلفية التطبيق */
+            --card-bg: #2d3436; /* لون خلفية البطاقات */
+            --border-color: #4a6572; /* لون الحدود */
+            --sidebar-width-desktop: 320px; /* عرض القائمة الجانبية على سطح المكتب، أوسع */
+            --sidebar-width-mobile: 280px; /* عرض القائمة الجانبية على الجوال */
+        }
+
+        /* الوضع النهاري (Light Mode) */
+        .light-mode {
+            --primary-color: #f8f9fa;
+            --secondary-color: #e9ecef;
+            --accent-color: #6c757d;
+            --text-color: #212529;
+            --bg-color: #ffffff;
+            --card-bg: #f8f9fa;
+            --border-color: #dee2e6;
+        }
+
+        /* --- إعدادات عامة للجسم والتطبيق --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--font-size-base); /* استخدام المتغير الأساسي */
+            line-height: 1.6;
+            overflow: hidden; /* لمنع التمرير غير المرغوب فيه على مستوى الجسم */
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        /* --- القائمة الجانبية (Sidebar) --- */
+        .sidebar {
+            width: var(--sidebar-width-desktop);
+            background-color: var(--primary-color);
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            border-left: 2px solid var(--border-color);
+            overflow-y: auto;
+            flex-shrink: 0;
+            transition: width 0.3s ease-out, padding 0.3s ease-out;
+        }
+        .sidebar.collapsed {
+            width: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .sidebar-header {
+            padding: 0 30px 20px 30px; /* بادينغ أكبر */
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+        .sidebar-header h2 {
+            margin-bottom: 5px;
+            font-size: 2em; /* تكبير عنوان الشريط الجانبي */
+        }
+        .sidebar-header p {
+            font-size: 1.1em;
+            color: var(--accent-color);
+        }
+        .sidebar-nav {
+            list-style-type: none;
+            width: 100%;
+        }
+        .sidebar-nav a {
+            display: block;
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 22px 35px; /* تكبير مساحة الضغط */
+            font-weight: bold;
+            font-size: 1.3em; /* تكبير خط عناصر القائمة */
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .sidebar-nav a:hover, .sidebar-nav a.active {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        /* زر إخفاء/إظهار القائمة الجانبية (للموبايل) */
+        #sidebar-toggle-mobile {
+            position: fixed;
+            top: 15px;
+            right: 15px; /* يظهر على اليمين في RTL */
+            background-color: var(--info-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            font-size: 1.4em;
+            cursor: pointer;
+            z-index: 1002; /* ليكون فوق كل شيء */
+            display: none; /* يتم إظهاره فقط في وضع الجوال */
+        }
+        /* Overlay when sidebar is open on mobile */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+        }
+        .sidebar.active ~ .sidebar-overlay {
+            display: block;
+        }
+
+
+        /* --- المحتوى الرئيسي (Main Content) --- */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding-bottom: 80px; /* مساحة للزر العائم */
+            position: relative;
+        }
+
+        header.main-header {
+            background: var(--secondary-color);
+            padding: 20px 30px; /* بادينغ أكبر */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            flex-shrink: 0;
+            flex-wrap: wrap; /* للسماح بالعناصر بالالتفاف */
+        }
+        .header-title {
+            font-size: 2.2em; /* تكبير عنوان الصفحة */
+            font-weight: bold;
+        }
+        #main-search-bar {
+            flex-grow: 1;
+            max-width: 400px; /* حد أقصى للعرض */
+            padding: 14px 20px;
+            font-size: 1.2em;
+            margin-left: 20px; /* مسافة عن العنوان في RTL */
+            margin-top: 5px; /* مسافة علوية في وضع الالتفاف */
+        }
+
+        /* --- الصفحات --- */
+        .page {
+            display: none;
+            padding: 30px; /* بادينغ أكبر للصفحات */
+            animation: fadeIn 0.5s ease-out;
+            flex-grow: 1;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- المكونات العامة --- */
+        .button {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 16px 25px; /* حجم أكبر للأزرار */
+            border-radius: 12px; /* حواف أكثر دائرية */
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-left: 15px; /* هامش لليمن في RTL */
+            margin-bottom: 20px; /* هامش سفلي */
+            transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+            white-space: nowrap; /* منع التفاف النص داخل الزر */
+        }
+        .button:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.35);
+        }
+        .button-primary { background-color: var(--success-color); border-color: var(--success-color); }
+        .button-primary:hover { background-color: #2ecc71; }
+        .button-danger { background-color: var(--danger-color); border-color: var(--danger-color); }
+        .button-danger:hover { background-color: #e74c3c; }
+        .button-info { background-color: var(--info-color); border-color: var(--info-color); }
+        .button-info:hover { background-color: #5dade2; }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 35px; /* بادينغ أكبر للبطاقات */
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* ظل أوضح */
+        }
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1.1em;
+        }
+        input[type="text"], input[type="date"], input[type="tel"], input[type="email"], select, textarea {
+            width: 100%;
+            padding: 16px 22px; /* تكبير حقول الإدخال */
+            margin-bottom: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            font-size: 1.2em;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.15);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--info-color);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.5);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        
+        /* --- جداول --- */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 30px;
+        }
+        table {
+            width: 100%;
+            min-width: 800px; /* لضمان عرض كافٍ على الجوال */
+            border-collapse: collapse;
+            font-size: 1.1em;
+        }
+        th, td {
+            padding: 18px; /* تكبير خلايا الجدول */
+            border: 1px solid var(--border-color);
+            text-align: right;
+            vertical-align: middle;
+        }
+        th {
+            background-color: var(--primary-color);
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        tbody tr:nth-child(even) {
+            background-color: rgba(0,0,0,0.05);
+        }
+        .light-mode tbody tr:nth-child(even) {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        /* --- المودال (النافذة المنبثقة) --- */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9); /* خلفية داكنة أكثر */
+            backdrop-filter: blur(10px); /* تأثير ضبابي أقوى */
+            display: flex; /* لاستخدام فليكس بوكس لتوسيط المحتوى */
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--bg-color);
+            padding: 40px; /* بادينغ أكبر للمودال */
+            border: 1px solid var(--border-color);
+            width: 95%; /* عرض أكبر للمودال على الشاشات الصغيرة */
+            max-width: 900px; /* أقصى عرض على الشاشات الكبيرة */
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            animation: slideIn 0.5s forwards ease-out;
+            max-height: 95vh; /* تحديد ارتفاع أقصى للسماح بالتمرير داخل المودال إذا كان المحتوى طويلاً */
+            overflow-y: auto;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-100px) scale(0.7); opacity: 0; }
+            to { transform: translateY(0) scale(1); opacity: 1; }
+        }
+        .close-button {
+            color: var(--accent-color);
+            float: left;
+            font-size: 44px; /* حجم أكبر لزر الإغلاق */
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+        }
+        .close-button:hover, .close-button:focus {
+            color: var(--danger-color);
+            text-decoration: none;
+            transform: scale(1.15);
+        }
+        
+        /* --- مؤشر التحميل --- */
+        .loading-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px;
+            color: var(--info-color);
+            font-size: 1.2em;
+            text-align: center;
+        }
+        .loading-spinner {
+            border: 5px solid var(--border-color);
+            border-top: 5px solid var(--info-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* --- بطاقة الفرد في قائمة الأفراد --- */
+        .personnel-card-container {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+        }
+        .personnel-card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 25px; /* هامش بين بطاقات الأفراد داخل نفس السرية */
+        }
+        .personnel-card:last-of-type {
+            margin-bottom: 0; /* إزالة الهامش من آخر بطاقة */
+        }
+        .personnel-card hr {
+            border-color: rgba(255,255,255,0.05);
+            margin: 20px 0;
+        }
+        .personnel-info {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            font-size: 1.1em;
+        }
+        .personnel-info h4 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        .personnel-info p {
+            font-size: 1.1em;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+        }
+        .personnel-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+            width: 100%;
+            justify-content: flex-end;
+        }
+        .personnel-actions button {
+            margin: 0;
+            font-size: 1.1em;
+        }
+
+        /* --- زر التحكم بحجم الخط العائم --- */
+        .font-size-fab {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: var(--info-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 65px; /* حجم أكبر */
+            height: 65px;
+            font-size: 2.2em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            z-index: 999;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        .font-size-fab:hover {
+            background-color: #2980b9;
+            transform: scale(1.1);
+        }
+
+        #font-size-panel {
+            position: fixed;
+            bottom: 110px;
+            left: 30px;
+            background-color: var(--card-bg);
+            padding: 25px 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 25px rgba(0,0,0,0.6);
+            z-index: 998;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        #font-size-panel.active {
+            display: flex;
+        }
+        #font-size-panel label {
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            font-size: 1.1em;
+        }
+        #font-size-control {
+            width: 220px;
+            margin-bottom: 0;
+        }
+        
+        /* --- تصميم خاص للطباعة --- */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .printable-area, .printable-area * {
+                visibility: visible;
+                color: #000 !important;
+                background-color: #fff !important;
+                box-shadow: none !important;
+                border-color: #ccc !important;
+            }
+            .printable-area {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                padding: 20px;
+                font-size: 16px !important; /* حجم خط افتراضي للطباعة */
+            }
+            .printable-area h2, .printable-area h3, .printable-area h4, .printable-area p, .printable-area li {
+                color: #000 !important;
+                margin-bottom: 8px;
+            }
+            .printable-area table, .printable-area th, .printable-area td {
+                border-color: #666 !important;
+                color: #000 !important;
+                font-size: 14px !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            /* تأكد من أن البطاقات الفردية تظهر بدون خلفيات أو ظلال في الطباعة */
+            .printable-area .personnel-card-container, .printable-area .card {
+                background-color: transparent !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .printable-area .personnel-card {
+                border-bottom: 1px dashed #ccc !important;
+                padding-bottom: 15px !important;
+                margin-bottom: 15px !important;
+            }
+            .printable-area .personnel-card:last-child {
+                border-bottom: none !important;
+            }
+            /* طباعة ال textarea الخاص بالمدونة */
+            #manual-notes-area {
+                border: 1px solid #ccc !important;
+                background-color: #fff !important;
+                color: #000 !important;
+                padding: 15px !important;
+            }
+            #manual-notes-area[contenteditable="true"] {
+                 -webkit-print-color-adjust: exact;
+                 color-adjust: exact;
+                 border: 1px solid #ccc !important;
+            }
+        }
+
+        /* --- تصميم خاص للأجهزة الصغيرة (Mobile Responsive) --- */
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: var(--sidebar-width-mobile);
+                position: fixed;
+                height: 100vh;
+                top: 0;
+                right: -var(--sidebar-width-mobile); /* إخفاء القائمة في البداية في RTL */
+                z-index: 1001; /* فوق المحتوى */
+                box-shadow: -8px 0 20px rgba(0,0,0,0.4);
+                transition: right 0.3s ease-out;
+            }
+            .sidebar.active {
+                right: 0; /* إظهار القائمة */
+            }
+            .sidebar-header {
+                display: block; /* إظهار العنوان في الشريط الجانبي المتحرك */
+                padding-top: 30px;
+            }
+            .sidebar-nav {
+                flex-direction: column;
+            }
+            .sidebar-nav a {
+                padding: 20px 25px;
+                font-size: 1.2em;
+                border-bottom: 1px solid rgba(0,0,0,0.1);
+            }
+            #sidebar-toggle-mobile {
+                display: block; /* إظهار زر التبديل على الجوال */
+            }
+            .main-content {
+                width: 100%;
+                padding: 15px;
+                padding-top: 80px; /* مسافة لرأس الصفحة والزر */
+            }
+            header.main-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+                position: fixed; /* تثبيت الهيدر */
+                width: 100%;
+                top: 0;
+                right: 0;
+                z-index: 990;
+            }
+            .header-title {
+                font-size: 1.8em;
+                margin-bottom: 5px;
+            }
+            #main-search-bar {
+                width: 100%;
+                max-width: none;
+                margin-left: 0; /* إزالة الهامش على الجوال */
+                margin-top: 10px;
+            }
+            .button {
+                padding: 14px 20px;
+                font-size: 1.1em;
+                margin-left: 10px; /* تقليل الهامش */
+                margin-bottom: 15px;
+            }
+            .card {
+                padding: 25px;
+                margin-bottom: 20px;
+            }
+            input[type="text"], input[type="date"], input[type="tel"], input[type="email"], select, textarea {
+                padding: 14px 18px;
+                font-size: 1.1em;
+                margin-bottom: 20px;
+            }
+            .modal-content {
+                width: 98%;
+                margin: 1% auto;
+                padding: 30px;
+            }
+            .personnel-card-container {
+                padding: 25px;
+            }
+            .personnel-actions {
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .font-size-fab {
+                width: 60px;
+                height: 60px;
+                font-size: 2em;
+                bottom: 20px;
+                left: 20px;
+            }
+            #font-size-panel {
+                bottom: 95px;
+                left: 20px;
+                padding: 20px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- زر فتح/إغلاق القائمة الجانبية (للموبايل فقط) -->
+        <button id="sidebar-toggle-mobile" class="no-print" onclick="App.toggleSidebar()">☰</button>
+
+        <!-- القائمة الجانبية -->
+        <nav class="sidebar no-print" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2>إدارة الكتيبة</h2>
+                <p>نظام متكامل</p>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a href="#" class="nav-link active" data-page="dashboard-page">الرئيسية</a></li>
+                <li><a href="#" class="nav-link" data-page="personnel-page">إدارة الأفراد</a></li>
+                <li><a href="#" class="nav-link" data-page="attendance-page">الحضور والغياب</a></li>
+                <li><a href="#" class="nav-link" data-page="reports-page">التقارير والإحصائيات</a></li>
+                <li><a href="#" class="nav-link" data-page="permits-page">التصاريح</a></li>
+                <li><a href="#" class="nav-link" data-page="armory-page">التسليح والعهد</a></li>
+                <li><a href="#" class="nav-link" data-page="notes-page">مدونة يدوية</a></li>
+                <li><a href="#" class="nav-link" data-page="settings-page">الإعدادات</a></li>
+            </ul>
+        </nav>
+
+        <!-- Overlay for sidebar on mobile -->
+        <div class="sidebar-overlay no-print" onclick="App.toggleSidebar()"></div>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            <header class="main-header no-print">
+                <h1 id="header-title" class="header-title">لوحة التحكم</h1>
+                <input type="search" id="main-search-bar" placeholder="بحث بالاسم أو الرقم العسكري...">
+            </header>
+
+            <!-- صفحة لوحة التحكم (الرئيسية) -->
+            <section id="dashboard-page" class="page active">
+                <div class="card">
+                    <h2>ملخص الموقف اليومي</h2>
+                    <div id="dashboard-summary" class="loading-indicator">
+                        <span class="loading-spinner"></span> جاري تحميل البيانات...
+                    </div>
+                </div>
+                 <div class="card no-print">
+                    <h3>إجراءات سريعة</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                        <button class="button button-primary" onclick="App.showPersonnelModal()">+ إضافة فرد جديد</button>
+                        <button class="button button-info" onclick="App.navigateTo('attendance-page')">تسجيل الحضور</button>
+                        <button class="button button-info" onclick="App.navigateTo('permits-page')">إنشاء تصريح</button>
+                        <button class="button button-info" onclick="App.navigateTo('armory-page')">إدارة التسليح</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- صفحة إدارة الأفراد -->
+            <section id="personnel-page" class="page">
+                <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                    <button class="button button-primary" onclick="App.showPersonnelModal()">+ إضافة فرد جديد</button>
+                    <button class="button button-info" onclick="App.shareElementAsImage('personnel-list', 'قائمة_الأفراد')">مشاركة كصورة</button>
+                    <button class="button button-info" onclick="App.printElement('personnel-list')">طباعة القائمة</button>
+                </div>
+                <div id="personnel-list" class="printable-area">
+                    <p class="loading-indicator">
+                        <span class="loading-spinner"></span> جاري تحميل قائمة الأفراد...
+                    </p>
+                </div>
+            </section>
+
+            <!-- صفحة الحضور والغياب -->
+            <section id="attendance-page" class="page">
+                 <div class="card">
+                     <h3>تسجيل الحضور لليوم: <span id="attendance-date"></span></h3>
+                     <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+                        <button class="button button-primary" onclick="App.markAllAsPresent()">تحديد الكل كـ "حاضر"</button>
+                        <button class="button button-info" onclick="App.shareElementAsImage('attendance-table-printable', 'سجل_الحضور_اليومي')">مشاركة كصورة</button>
+                        <button class="button button-info" onclick="App.printElement('attendance-table-printable')">طباعة السجل</button>
+                    </div>
+                 </div>
+                 <div id="attendance-table-printable" class="table-responsive printable-area">
+                     <div id="attendance-list">
+                         <p class="loading-indicator">
+                            <span class="loading-spinner"></span> جاري تحميل قائمة الحضور...
+                        </p>
+                     </div>
+                 </div>
+            </section>
+
+            <!-- صفحة التقارير والإحصائيات -->
+            <section id="reports-page" class="page">
+                <div class="card printable-area" id="daily-report-container">
+                    <p class="loading-indicator">
+                        <span class="loading-spinner"></span> جاري إنشاء التقرير...
+                    </p>
+                    <!-- سيتم توليد التقرير هنا -->
+                </div>
+                 <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                    <button class="button button-info" onclick="App.shareElementAsImage('daily-report-container', 'تقرير_الموقف_اليومي')">مشاركة كصورة</button>
+                    <button class="button button-info" onclick="App.printElement('daily-report-container')">طباعة التقرير</button>
+                    <button class="button button-info" onclick="App.copyElementText('daily-report-container')">نسخ نص التقرير</button>
+                 </div>
+            </section>
+
+            <!-- صفحة التصاريح -->
+            <section id="permits-page" class="page">
+                <div class="card">
+                    <h3>إنشاء تصريح جديد</h3>
+                    <label for="permit-type">نوع التصريح:</label>
+                    <select id="permit-type" onchange="App.generatePermitTemplate()">
+                        <option value="">-- اختر نوع التصريح --</option>
+                        <option value="raha">تصريح راحة</option>
+                        <option value="mabeet">تصريح مبيت</option>
+                        <option value="mohema">تصريح مهمة رسمية</option>
+                        <option value="khurooj">تصريح خروج طارئ</option>
+                        <option value="medical">تصريح مرضي</option>
+                        <option value="training">تصريح تدريب/دورة</option>
+                    </select>
+                    <label for="permit-personnel-select">اختر الفرد:</label>
+                    <select id="permit-personnel-select" onchange="App.generatePermitTemplate()">
+                         <option value="">
+                            <span class="loading-spinner"></span> جاري تحميل الأفراد...
+                        </option>
+                    </select>
+                </div>
+                <div class="card printable-area" id="permit-preview-container">
+                    <h3>معاينة التصريح (قابل للتعديل يدوياً)</h3>
+                    <div id="permit-preview" contenteditable="true" style="border: 1px dashed var(--border-color); padding: 25px; min-height: 300px; background: var(--secondary-color); color: var(--text-color); line-height: 1.8; border-radius: 10px; font-size: 1.1em;">
+                        اختر نوع التصريح والفرد لعرض النموذج...
+                    </div>
+                </div>
+                <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                    <button class="button button-info" onclick="App.shareElementAsImage('permit-preview-container', 'تصريح')">مشاركة كصورة</button>
+                    <button class="button button-info" onclick="App.printElement('permit-preview-container')">طباعة التصريح</button>
+                    <button class="button button-info" onclick="App.copyElementText('permit-preview')">نسخ نص التصريح</button>
+                </div>
+            </section>
+            
+            <!-- صفحة التسليح والعهد -->
+            <section id="armory-page" class="page">
+                <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                    <button class="button button-primary" onclick="App.showArmoryModal()">+ إضافة عهدة جديدة</button>
+                    <button class="button button-info" onclick="App.shareElementAsImage('armory-report-container', 'تقرير_جرد_العهد')">مشاركة كصورة</button>
+                    <button class="button button-info" onclick="App.printElement('armory-report-container')">طباعة الجرد</button>
+                    <button class="button button-info" onclick="App.copyElementText('armory-table')">نسخ جدول العهد</button>
+                </div>
+                 <div class="card printable-area" id="armory-report-container">
+                     <h2>تقرير جرد العهد والتسليح</h2>
+                     <div class="table-responsive">
+                         <table id="armory-table">
+                             <thead><tr><th>العهدة</th><th>الرقم التسلسلي</th><th>الحالة</th><th>المستلم</th><th>ملاحظات</th><th class="no-print">إجراءات</th></tr></thead>
+                             <tbody>
+                                 <tr><td colspan="6"><p class="loading-indicator"><span class="loading-spinner"></span> جاري تحميل العهد...</p></td></tr>
+                             </tbody>
+                         </table>
+                     </div>
+                 </div>
+            </section>
+            
+            <!-- صفحة المدونة اليدوية -->
+            <section id="notes-page" class="page">
+                 <div class="card printable-area" id="notes-printable-area">
+                     <h2>مدونة يدوية</h2>
+                     <p style="color: var(--accent-color); margin-bottom: 25px;">مكان لتدوين الملاحظات السريعة، التقارير، أو أي نصوص. كل ما تكتبه هنا يتم حفظه تلقائياً.</p>
+                     <textarea id="manual-notes-area" rows="20" placeholder="اكتب ملاحظاتك هنا..."></textarea>
+                 </div>
+                 <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 15px; margin-top: 20px;">
+                    <button class="button button-info" onclick="App.shareElementAsImage('notes-printable-area', 'مدونة_ملاحظات')">مشاركة كصورة</button>
+                    <button class="button button-info" onclick="App.printElement('notes-printable-area')">طباعة المدونة</button>
+                    <button class="button button-info" onclick="App.copyElementText('manual-notes-area')">نسخ النص</button>
+                </div>
+            </section>
+
+            <!-- صفحة الإعدادات -->
+            <section id="settings-page" class="page">
+                <div class="card">
+                    <h3>إعدادات المظهر</h3>
+                    <label for="theme-toggle" style="margin-bottom: 20px;">الوضع:</label>
+                    <button id="theme-toggle" class="button button-info">تبديل إلى الوضع الليلي/النهاري</button>
+                </div>
+                <div class="card">
+                    <h3>النسخ الاحتياطي والاستعادة</h3>
+                    <p style="color: var(--accent-color); margin-bottom: 25px;">
+                        هام جداً: قم بتصدير نسخة احتياطية بشكل دوري لحماية بياناتك من الضياع.
+                        <br>عند الاستعادة، سيتم مسح جميع البيانات الحالية واستبدالها بالنسخة الاحتياطية.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                        <button class="button button-primary" onclick="App.backupData()">تصدير نسخة احتياطية</button>
+                        <label for="restore-input" class="button button-danger" style="display: inline-block; cursor: pointer; margin-left: 0;">استيراد نسخة احتياطية</label>
+                        <input type="file" id="restore-input" style="display: none;" accept=".json">
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- زر التحكم بحجم الخط العائم -->
+    <button class="font-size-fab no-print" id="font-size-fab">Aa</button>
+    <div id="font-size-panel" class="no-print">
+        <label for="font-size-control">حجم الخط:</label>
+        <input type="range" id="font-size-control" min="14" max="26" step="1" value="20">
+    </div>
+
+    <!-- نافذة إضافة/تعديل فرد -->
+    <div id="personnel-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="App.hidePersonnelModal()">&times;</span>
+            <h2 id="personnel-modal-title" style="margin-bottom: 30px;">إضافة فرد جديد</h2>
+            <form id="personnel-form">
+                <input type="hidden" id="personnel-id">
+                <label for="name">الاسم الكامل:</label>
+                <input type="text" id="name" placeholder="الاسم الكامل" required>
+                <label for="military-number">الرقم العسكري:</label>
+                <input type="text" id="military-number" placeholder="الرقم العسكري" required>
+                <label for="rank">الرتبة:</label>
+                <select id="rank">
+                    <option value="">-- اختر الرتبة --</option>
+                    <option>جندي</option><option>جندي أول</option><option>عريف</option><option>وكيل رقيب</option><option>رقيب</option><option>رقيب أول</option>
+                    <option>ملازم</option><option>ملازم أول</option><option>نقيب</option><option>رائد</option><option>مقدم</option><option>عقيد</option><option>عميد</option>
+                </select>
+                <label for="company">السرية/الوحدة:</label>
+                <select id="company" required>
+                    <option value="">-- اختر السرية --</option>
+                    <option>إدارة الكتيبة</option>
+                    <option>السرية الأولى</option>
+                    <option>السرية الثانية</option>
+                    <option>السرية الثالثة</option>
+                    <option>سرية القيادة</option>
+                    <option>الكتيبة الاحتياطية</option>
+                    <option>الطبية</option>
+                    <option>التموين</option>
+                    <option>الإشارة</option>
+                </select>
+                <label for="birth-date">تاريخ الميلاد (اختياري):</label>
+                <input type="date" id="birth-date" placeholder="تاريخ الميلاد">
+                <label for="join-date">تاريخ الالتحاق (اختياري):</label>
+                <input type="date" id="join-date" placeholder="تاريخ الالتحاق بالوحدة">
+                <label for="weapon-type">السلاح (اختياري):</label>
+                <input type="text" id="weapon-type" placeholder="نوع السلاح (مثال: بندقية M4)">
+                <label for="weapon-number">رقم السلاح (اختياري):</label>
+                <input type="text" id="weapon-number" placeholder="الرقم التسلسلي للسلاح">
+                <label for="blood-type">فصيلة الدم (اختياري):</label>
+                <select id="blood-type">
+                    <option value="">-- فصيلة الدم --</option>
+                    <option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+                </select>
+                <label for="phone">رقم الهاتف (اختياري):</label>
+                <input type="tel" id="phone" placeholder="رقم الهاتف">
+                <label for="emergency-phone">رقم هاتف الطوارئ (اختياري):</label>
+                <input type="tel" id="emergency-phone" placeholder="رقم هاتف الطوارئ">
+                <label for="email">البريد الإلكتروني (اختياري):</label>
+                <input type="email" id="email" placeholder="البريد الإلكتروني">
+                <label for="address">السكن (اختياري):</label>
+                <input type="text" id="address" placeholder="عنوان السكن">
+                <label for="notes">ملاحظات إضافية (اختياري):</label>
+                <textarea id="notes" placeholder="ملاحظات إضافية عن الفرد"></textarea>
+                <button type="submit" class="button button-primary" style="margin-top: 30px;">حفظ البيانات</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- نافذة إضافة عهدة -->
+    <div id="armory-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="App.hideArmoryModal()">&times;</span>
+            <h2 style="margin-bottom: 30px;">إضافة/تعديل عهدة</h2>
+            <form id="armory-form">
+                 <input type="hidden" id="armory-id">
+                 <label for="armory-item-name">اسم العهدة:</label>
+                 <input type="text" id="armory-item-name" placeholder="اسم العهدة (مثال: بندقية M4، منظار ليلي)" required>
+                 <label for="armory-serial">الرقم التسلسلي:</label>
+                 <input type="text" id="armory-serial" placeholder="الرقم التسلسلي للعهدة" required>
+                 <label for="armory-status">الحالة:</label>
+                 <select id="armory-status">
+                     <option value="available">متوفرة في المستودع</option>
+                     <option value="assigned">مُسَلَّمة لفرد</option>
+                     <option value="maintenance">صيانة</option>
+                     <option value="damaged">تالفة</option>
+                 </select>
+                 <label for="armory-personnel-assign">تسليم إلى (اختياري):</label>
+                 <select id="armory-personnel-assign">
+                    <option value="">-- لا يوجد تسليم حالي --</option>
+                    <!-- سيتم تحميل الأفراد هنا بواسطة JavaScript -->
+                 </select>
+                 <label for="armory-notes">ملاحظات (اختياري):</label>
+                 <textarea id="armory-notes" placeholder="ملاحظات حول العهدة أو حالتها"></textarea>
+                 <button type="submit" class="button button-primary" style="margin-top: 30px;">حفظ العهدة</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+    // --- الوحدة الرئيسية للتطبيق ---
+    const App = (() => {
+        // --- إعدادات قاعدة البيانات ---
+        const DB_NAME = 'BattalionDB';
+        const DB_VERSION = 4; // زيادة الإصدار لتشغيل onupgradeneeded في حال التعديل على هياكل البيانات
+        let db;
+
+        const STORES = {
+            PERSONNEL: 'personnel',
+            ATTENDANCE: 'attendance',
+            ARMORY: 'armory',
+            SETTINGS: 'settings'
+        };
+
+        // --- تهيئة قاعدة البيانات IndexedDB ---
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onerror = event => {
+                    console.error("خطأ في فتح قاعدة البيانات:", event.target.error);
+                    alert("خطأ حرج: لا يمكن فتح قاعدة البيانات. قد لا يعمل التطبيق بشكل صحيح.");
+                    reject(event.target.error);
+                };
+                
+                request.onupgradeneeded = event => {
+                    db = event.target.result;
+                    console.log("ترقية قاعدة البيانات أو إنشاؤها...");
+
+                    if (!db.objectStoreNames.contains(STORES.PERSONNEL)) {
+                        db.createObjectStore(STORES.PERSONNEL, { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains(STORES.ATTENDANCE)) {
+                        const attendanceStore = db.createObjectStore(STORES.ATTENDANCE, { keyPath: ['date', 'personnelId'] });
+                        attendanceStore.createIndex('date_idx', 'date', { unique: false });
+                        attendanceStore.createIndex('personnelId_idx', 'personnelId', { unique: false });
+                    }
+                    if (!db.objectStoreNames.contains(STORES.ARMORY)) {
+                        const armoryStore = db.createObjectStore(STORES.ARMORY, { keyPath: 'id' });
+                        armoryStore.createIndex('assignedTo_idx', 'assignedTo', { unique: false, multiEntry: false });
+                    }
+                    if (!db.objectStoreNames.contains(STORES.SETTINGS)) {
+                        db.createObjectStore(STORES.SETTINGS, { keyPath: 'id' });
+                    }
+                };
+
+                request.onsuccess = event => {
+                    db = event.target.result;
+                    console.log("تم فتح قاعدة البيانات بنجاح.");
+                    resolve(db);
+                };
+            });
+        }
+        
+        // --- عمليات قاعدة البيانات (CRUD Helper) ---
+        function dbAction(storeName, mode, action) {
+            return new Promise((resolve, reject) => {
+                if (!db) { reject("قاعدة البيانات غير مهيأة."); return; }
+                const transaction = db.transaction(storeName, mode);
+                const store = transaction.objectStore(storeName);
+                let requestResult = null;
+
+                transaction.oncomplete = () => {
+                    resolve(requestResult);
+                };
+                transaction.onerror = (event) => {
+                    console.error(`خطأ في المعاملة على ${storeName}:`, event.target.error);
+                    reject(event.target.error);
+                };
+
+                try {
+                    const request = action(store);
+                    if (request && typeof request.onsuccess !== 'undefined') {
+                       request.onsuccess = (event) => {
+                           requestResult = event.target.result;
+                       }
+                    }
+                } catch (e) {
+                    console.error("خطأ في دالة الإجراء داخل dbAction:", e);
+                    reject(e);
+                }
+            });
+        }
+        
+        // --- تهيئة التطبيق ---
+        async function init() {
+            try {
+                await initDB();
+                await loadAndApplySettings(); 
+                setupEventListeners(); 
+                navigateTo('dashboard-page');
+            } catch (error) {
+                console.error("فشل تهيئة التطبيق:", error);
+                alert("تعذر تحميل التطبيق بالكامل. يرجى إعادة المحاولة.");
+            }
+        }
+
+        // --- ربط الأحداث ---
+        function setupEventListeners() {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navigateTo(e.target.dataset.page);
+                    if (window.innerWidth <= 768) {
+                        toggleSidebar();
+                    }
+                });
+            });
+            
+            document.getElementById('personnel-form').addEventListener('submit', savePersonnel);
+            document.getElementById('armory-form').addEventListener('submit', saveArmoryItem);
+            document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
+            document.getElementById('font-size-control').addEventListener('input', changeFontSize);
+            document.getElementById('restore-input').addEventListener('change', restoreData);
+            document.getElementById('manual-notes-area').addEventListener('keyup', saveManualNotes);
+            document.getElementById('main-search-bar').addEventListener('keyup', handleMainSearch);
+            document.getElementById('font-size-fab').addEventListener('click', toggleFontSizePanel);
+        }
+        
+        // --- إدارة الصفحات والتنقل ---
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            document.querySelector(`.nav-link[data-page="${pageId}"]`).classList.add('active');
+
+            const pageTitles = {
+                'dashboard-page': 'لوحة التحكم', 'personnel-page': 'إدارة الأفراد', 'attendance-page': 'الحضور والغياب',
+                'reports-page': 'التقارير والإحصائيات', 'permits-page': 'نظام التصاريح', 'armory-page': 'التسليح والعهد',
+                'notes-page': 'مدونة يدوية', 'settings-page': 'الإعدادات'
+            };
+            document.getElementById('header-title').textContent = pageTitles[pageId] || 'إدارة الكتيبة';
+            
+            switch (pageId) {
+                case 'dashboard-page': renderDashboard(); break;
+                case 'personnel-page': renderPersonnelList(); break;
+                case 'attendance-page': renderAttendanceList(); break;
+                case 'reports-page': renderDailyReport(); break;
+                case 'permits-page': loadPersonnelForPermits(); generatePermitTemplate(); break;
+                case 'armory-page': renderArmoryList(); loadPersonnelForArmory(); break;
+                case 'notes-page': loadManualNotes(); break;
+            }
+        }
+
+        // --- وظائف عامة للمشاركة والطباعة والنسخ ---
+        
+        /**
+         * **تحسين:** تستخدم هذه الدالة iframe مخفي للطباعة.
+         * هذا يمنع إعادة تحميل الصفحة بالكامل بعد الطباعة (location.reload())،
+         * مما يحافظ على حالة التطبيق والبيانات غير المحفوظة.
+         */
+        function printElement(elementId) {
+            const elementToPrint = document.getElementById(elementId);
+            if (!elementToPrint) {
+                console.error('العنصر المراد طباعته غير موجود:', elementId);
+                alert('العنصر المطلوب للطباعة غير موجود.');
+                return;
+            }
+
+            // إنشاء iframe مخفي
+            const iframe = document.createElement('iframe');
+            iframe.style.position = 'absolute';
+            iframe.style.width = '0';
+            iframe.style.height = '0';
+            iframe.style.border = '0';
+            document.body.appendChild(iframe);
+
+            const pri = iframe.contentWindow;
+            pri.document.open();
+            pri.document.write('<html><head><title>طباعة</title>');
+            // نسخ جميع وسوم <style> و <link> من الصفحة الرئيسية إلى iframe
+            const styles = document.querySelectorAll('style, link[rel="stylesheet"]');
+            styles.forEach(style => {
+                pri.document.write(style.outerHTML);
+            });
+            pri.document.write('</head><body dir="rtl">');
+            pri.document.write(elementToPrint.innerHTML);
+            pri.document.write('</body></html>');
+            pri.document.close();
+
+            // إعطاء المتصفح وقتاً لتحميل الأنماط قبل الطباعة
+            setTimeout(() => {
+                pri.focus();
+                pri.print();
+                // إزالة iframe بعد الطباعة
+                document.body.removeChild(iframe);
+            }, 500);
+        }
+
+
+        async function shareElementAsImage(elementId, fileName) {
+            const element = document.getElementById(elementId);
+            if (!element) { alert('العنصر المطلوب للمشاركة غير موجود.'); return; }
+
+            const loadingIndicators = element.querySelectorAll('.loading-indicator');
+            loadingIndicators.forEach(indicator => indicator.style.display = 'none');
+            
+            const actionButtons = element.querySelectorAll('.no-print');
+            actionButtons.forEach(btn => btn.style.visibility = 'hidden');
+
+            setTimeout(() => {
+                html2canvas(element, { 
+                    backgroundColor: getComputedStyle(document.body).getPropertyValue('--bg-color'),
+                    scale: 2 
+                }).then(canvas => {
+                    const image = canvas.toDataURL('image/png');
+                    const link = document.createElement('a');
+                    link.href = image;
+                    link.download = `${fileName}.png`;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    alert('تم حفظ الصورة بنجاح في مجلد التنزيلات.');
+
+                    loadingIndicators.forEach(indicator => indicator.style.display = 'flex');
+                    actionButtons.forEach(btn => btn.style.visibility = 'visible');
+                }).catch(error => {
+                    console.error("Error generating image:", error);
+                    alert('حدث خطأ أثناء إنشاء الصورة. تأكد أن الصفحة مرئية بالكامل.');
+                    loadingIndicators.forEach(indicator => indicator.style.display = 'flex');
+                    actionButtons.forEach(btn => btn.style.visibility = 'visible');
+                });
+            }, 100);
+        }
+        
+        async function copyTextToClipboard(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                alert('تم نسخ النص بنجاح!');
+            } catch (err) {
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = text;
+                tempTextArea.style.position = 'absolute';
+                tempTextArea.style.left = '-9999px';
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                try {
+                    document.execCommand('copy');
+                    alert('تم نسخ النص بنجاح (بواسطة طريقة بديلة)!');
+                } catch (fallbackErr) {
+                    alert('فشل نسخ النص. يرجى النسخ يدوياً.');
+                } finally {
+                    document.body.removeChild(tempTextArea);
+                }
+            }
+        }
+
+        async function copyElementText(elementId) {
+             const element = document.getElementById(elementId);
+             if (!element) { alert('العنصر المطلوب للنسخ غير موجود.'); return; }
+             let textToCopy = (element.tagName === 'TEXTAREA' || element.tagName === 'INPUT') ? element.value : element.innerText;
+             await copyTextToClipboard(textToCopy);
+        }
+
+        // --- لوحة التحكم ---
+        async function renderDashboard() {
+            const summaryDiv = document.getElementById('dashboard-summary');
+            summaryDiv.innerHTML = '<p class="loading-indicator"><span class="loading-spinner"></span> جاري حساب الإحصائيات...</p>';
+            
+            try {
+                const personnelData = await dbAction(STORES.PERSONNEL, 'readonly', (store) => store.getAll());
+                const today = new Date().toISOString().split('T')[0];
+                const allAttendance = await dbAction(STORES.ATTENDANCE, 'readonly', (store) => store.getAll());
+                const attendanceData = allAttendance.filter(a => a.date === today);
+
+                const total = personnelData.length;
+                const present = attendanceData.filter(a => a.status === 'حاضر').length;
+                const onLeave = attendanceData.filter(a => ['إجازة', 'راحة', 'مهمة', 'تدريب/دورة'].includes(a.status)).length;
+                const sick = attendanceData.filter(a => a.status === 'مريض').length;
+                
+                const recordedIds = new Set(attendanceData.map(a => a.personnelId));
+                const absent = personnelData.filter(p => !recordedIds.has(p.id)).length;
+
+
+                summaryDiv.innerHTML = `
+                    <p><strong>إجمالي القوة:</strong> ${total} فرد</p>
+                    <p><strong>حاضر اليوم:</strong> ${present} فرد</p>
+                    <p><strong>متغيب (لم يسجل):</strong> ${absent} فرد</p>
+                    <p><strong>في إجازة/مهمة/راحة/تدريب:</strong> ${onLeave} فرد</p>
+                    <p><strong>مرضى:</strong> ${sick} فرد</p>
+                `;
+            } catch (error) {
+                summaryDiv.innerHTML = '<p style="text-align:center; color: var(--danger-color);">خطأ في تحميل ملخص لوحة التحكم.</p>';
+                console.error("Dashboard render error:", error);
+            }
+        }
+
+        // --- إدارة الأفراد ---
+        function showPersonnelModal(personnel = null) {
+            const form = document.getElementById('personnel-form');
+            form.reset();
+            document.getElementById('personnel-id').value = personnel ? personnel.id : '';
+            document.getElementById('personnel-modal-title').textContent = personnel ? 'تعديل بيانات فرد' : 'إضافة فرد جديد';
+            
+            if (personnel) {
+                Object.keys(personnel).forEach(key => {
+                    const element = document.getElementById(key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`));
+                    if(element) element.value = personnel[key] || '';
+                });
+            }
+            document.getElementById('personnel-modal').style.display = 'flex';
+        }
+        
+        function hidePersonnelModal() {
+            document.getElementById('personnel-modal').style.display = 'none';
+        }
+
+        async function savePersonnel(e) {
+            e.preventDefault();
+            const id = document.getElementById('personnel-id').value || `p_${Date.now()}`;
+            const personnelData = { id, name: document.getElementById('name').value, militaryNumber: document.getElementById('military-number').value, rank: document.getElementById('rank').value, birthDate: document.getElementById('birth-date').value, joinDate: document.getElementById('join-date').value, company: document.getElementById('company').value, weaponType: document.getElementById('weapon-type').value, weaponNumber: document.getElementById('weapon-number').value, bloodType: document.getElementById('blood-type').value, phone: document.getElementById('phone').value, emergencyPhone: document.getElementById('emergency-phone').value, email: document.getElementById('email').value, address: document.getElementById('address').value, notes: document.getElementById('notes').value };
+            
+            try {
+                await dbAction(STORES.PERSONNEL, 'readwrite', (store) => store.put(personnelData));
+                alert('تم حفظ بيانات الفرد بنجاح.');
+                hidePersonnelModal();
+                renderPersonnelList();
+                loadPersonnelForPermits();
+                loadPersonnelForArmory();
+            } catch (error) {
+                console.error("خطأ في حفظ بيانات الفرد:", error);
+                alert("فشل حفظ بيانات الفرد.");
+            }
+        }
+
+        async function renderPersonnelList(searchTerm = '') {
+            const listDiv = document.getElementById('personnel-list');
+            listDiv.innerHTML = '<p class="loading-indicator"><span class="loading-spinner"></span> جاري تحميل قائمة الأفراد...</p>';
+
+            try {
+                const personnel = await dbAction(STORES.PERSONNEL, 'readonly', store => store.getAll());
+                
+                const filteredPersonnel = personnel.filter(p => 
+                    (p.name && p.name.toLowerCase().includes(searchTerm.toLowerCase())) || 
+                    (p.militaryNumber && p.militaryNumber.includes(searchTerm)) ||
+                    (p.company && p.company.toLowerCase().includes(searchTerm.toLowerCase()))
+                ).sort((a, b) => {
+                    const companyA = a.company || '', companyB = b.company || '';
+                    if (companyA !== companyB) return companyA.localeCompare(companyB);
+                    const rankOrder = ['جندي', 'جندي أول', 'عريف', 'وكيل رقيب', 'رقيب', 'رقيب أول', 'ملازم', 'ملازم أول', 'نقيب', 'رائد', 'مقدم', 'عقيد', 'عميد'];
+                    const rankIndexA = rankOrder.indexOf(a.rank), rankIndexB = rankOrder.indexOf(b.rank);
+                    if (rankIndexA !== rankIndexB) return rankIndexB - rankIndexA;
+                    return a.name.localeCompare(b.name);
+                });
+
+                if (filteredPersonnel.length === 0) {
+                    listDiv.innerHTML = '<div class="card"><p style="text-align: center;">لا يوجد أفراد مسجلين أو لا يوجد تطابق للبحث.</p></div>';
+                    return;
+                }
+
+                const personnelByCompany = filteredPersonnel.reduce((acc, p) => {
+                    const companyName = p.company || 'غير محددة';
+                    if (!acc[companyName]) acc[companyName] = [];
+                    acc[companyName].push(p);
+                    return acc;
+                }, {});
+
+                let html = '';
+                for (const company in personnelByCompany) {
+                    html += `<div class="personnel-card-container"><h3>${company} (${personnelByCompany[company].length} فرد)</h3><hr style="border-color: var(--border-color); margin: 20px 0;">`;
+                    personnelByCompany[company].forEach(p => {
+                        html += `
+                            <div class="personnel-card">
+                                <div class="personnel-info">
+                                    <h4>${p.rank || '---'} / ${p.name || '---'}</h4>
+                                    <p><strong>الرقم العسكري:</strong> ${p.militaryNumber || '---'}</p>
+                                    <p><strong>تاريخ الميلاد:</strong> ${p.birthDate || '---'}</p>
+                                    <p><strong>تاريخ الالتحاق:</strong> ${p.joinDate || '---'}</p>
+                                    <p><strong>السلاح:</strong> ${p.weaponType || '---'} (رقم: ${p.weaponNumber || '---'})</p>
+                                    <p><strong>الهاتف:</strong> ${p.phone || '---'} | <strong>الطوارئ:</strong> ${p.emergencyPhone || '---'}</p>
+                                    <p><strong>البريد الإلكتروني:</strong> ${p.email || '---'}</p>
+                                    <p><strong>فصيلة الدم:</strong> ${p.bloodType || '---'}</p>
+                                    <p><strong>السكن:</strong> ${p.address || '---'}</p>
+                                    <p><strong>ملاحظات:</strong> ${p.notes || 'لا يوجد'}</p>
+                                </div>
+                                <div class="personnel-actions no-print">
+                                    <button class="button button-info" onclick="App.copyPersonnelInfo(JSON.parse(atob('${btoa(JSON.stringify(p))}')))">نسخ معلومات</button>
+                                    <button class="button" onclick="App.showPersonnelModal(JSON.parse(atob('${btoa(JSON.stringify(p))}')))">تعديل</button>
+                                    <button class="button button-danger" onclick="App.deletePersonnel('${p.id}')">حذف</button>
+                                </div>
+                            </div>
+                            <hr style="border-color: rgba(255,255,255,0.05); margin: 20px 0;">
+                        `;
+                    });
+                    // إزالة آخر <hr>
+                    html = html.slice(0, html.lastIndexOf('<hr'));
+                    html += `</div>`;
+                }
+                listDiv.innerHTML = html;
+            } catch (error) {
+                listDiv.innerHTML = '<p class="error-message" style="text-align: center;">خطأ في تحميل قائمة الأفراد.</p>';
+                console.error("Personnel list render error:", error);
+            }
+        }
+        
+        async function deletePersonnel(id) {
+            if (confirm('هل أنت متأكد من حذف هذا الفرد؟ سيتم حذف جميع سجلاته المتعلقة به.')) {
+                try {
+                    await dbAction(STORES.PERSONNEL, 'readwrite', (store) => store.delete(id));
+                    
+                    const allAttendance = await dbAction(STORES.ATTENDANCE, 'readonly', store => store.getAll());
+                    const attendanceToDelete = allAttendance.filter(a => a.personnelId === id);
+                    for(const record of attendanceToDelete) {
+                        await dbAction(STORES.ATTENDANCE, 'readwrite', store => store.delete([record.date, record.personnelId]));
+                    }
+
+                    const allArmory = await dbAction(STORES.ARMORY, 'readonly', store => store.getAll());
+                    const armoryToUpdate = allArmory.filter(item => item.assignedTo === id);
+                    for(const item of armoryToUpdate) {
+                        item.assignedTo = null;
+                        await dbAction(STORES.ARMORY, 'readwrite', store => store.put(item));
+                    }
+
+                    alert('تم حذف الفرد وسجلاته بنجاح.');
+                    renderPersonnelList();
+                    renderArmoryList();
+                } catch (error) {
+                    console.error("خطأ في حذف الفرد:", error);
+                    alert("فشل حذف الفرد.");
+                }
+            }
+        }
+
+        async function copyPersonnelInfo(p) {
+            const info = `الاسم: ${p.name || '---'}\nالرقم العسكري: ${p.militaryNumber || '---'}\nالرتبة: ${p.rank || '---'}\nالسرية: ${p.company || '---'}\nتاريخ الميلاد: ${p.birthDate || '---'}\nتاريخ الالتحاق: ${p.joinDate || '---'}\nالسلاح: ${p.weaponType || '---'}\nرقم السلاح: ${p.weaponNumber || '---'}\nفصيلة الدم: ${p.bloodType || '---'}\nرقم الهاتف: ${p.phone || '---'}\nرقم الطوارئ: ${p.emergencyPhone || '---'}\nالبريد الإلكتروني: ${p.email || '---'}\nالسكن: ${p.address || '---'}\nملاحظات: ${p.notes || 'لا يوجد'}`;
+            await copyTextToClipboard(info);
+        }
+        
+        // --- الحضور والغياب ---
+        async function renderAttendanceList() {
+            const listDiv = document.getElementById('attendance-list');
+            listDiv.innerHTML = '<p class="loading-indicator"><span class="loading-spinner"></span> جاري التحميل...</p>';
+            document.getElementById('attendance-date').textContent = new Date().toLocaleDateString('ar-EG');
+            
+            try {
+                const personnel = await dbAction(STORES.PERSONNEL, 'readonly', store => store.getAll());
+                const today = new Date().toISOString().split('T')[0];
+                const allAttendance = await dbAction(STORES.ATTENDANCE, 'readonly', store => store.getAll());
+                const attendanceTodayMap = new Map(allAttendance.filter(a => a.date === today).map(a => [a.personnelId, a.status]));
+
+                if (personnel.length === 0) {
+                    listDiv.innerHTML = '<p style="text-align: center;">يجب إضافة أفراد أولاً لعرض سجل الحضور.</p>';
+                    return;
+                }
+
+                let html = '<table dir="rtl"><thead><tr><th>الاسم</th><th>السرية</th><th>الحالة</th><th class="no-print">تغيير الحالة</th></tr></thead><tbody>';
+                personnel.forEach(p => {
+                    const currentStatus = attendanceTodayMap.get(p.id) || 'لم يسجل';
+                    html += `
+                        <tr>
+                            <td>${p.rank || '---'} / ${p.name || '---'}</td>
+                            <td>${p.company || 'غير محددة'}</td>
+                            <td id="status-${p.id}">${currentStatus}</td>
+                            <td class="no-print">
+                                <select onchange="App.updateAttendance('${p.id}', this.value)">
+                                    <option value="">-- اختر حالة --</option>
+                                    <option value="حاضر" ${currentStatus === 'حاضر' ? 'selected' : ''}>حاضر ✅</option>
+                                    <option value="غائب" ${currentStatus === 'غائب' ? 'selected' : ''}>غائب ❌</option>
+                                    <option value="مريض" ${currentStatus === 'مريض' ? 'selected' : ''}>مريض 🏥</option>
+                                    <option value="راحة" ${currentStatus === 'راحة' ? 'selected' : ''}>راحة 💤</option>
+                                    <option value="مهمة" ${currentStatus === 'مهمة' ? 'selected' : ''}>مهمة 🧳</option>
+                                    <option value="إجازة" ${currentStatus === 'إجازة' ? 'selected' : ''}>إجازة 📄</option>
+                                    <option value="تدريب/دورة" ${currentStatus === 'تدريب/دورة' ? 'selected' : ''}>تدريب/دورة 📚</option>
+                                </select>
+                            </td>
+                        </tr>
+                    `;
+                });
+                html += '</tbody></table>';
+                listDiv.innerHTML = html;
+            } catch (error) {
+                listDiv.innerHTML = '<p class="error-message" style="text-align: center;">خطأ في تحميل قائمة الحضور.</p>';
+                console.error("Attendance list render error:", error);
+            }
+        }
+        
+        async function updateAttendance(personnelId, status) {
+            if (!status) return;
+            const today = new Date().toISOString().split('T')[0];
+            const attendanceRecord = { date: today, personnelId, status };
+            try {
+                await dbAction(STORES.ATTENDANCE, 'readwrite', (store) => store.put(attendanceRecord));
+                const statusCell = document.getElementById(`status-${personnelId}`);
+                if (statusCell) statusCell.textContent = status;
+            } catch (error) {
+                console.error("خطأ في تحديث الحضور:", error);
+                alert("فشل تحديث الحضور.");
+            }
+        }
+
+        async function markAllAsPresent() {
+             if (!confirm('هل تريد تحديد كل الأفراد كـ "حاضر"؟')) return;
+             const personnel = await dbAction(STORES.PERSONNEL, 'readonly', store => store.getAll());
+             for (const p of personnel) {
+                await updateAttendance(p.id, 'حاضر');
+            }
+            alert('تم تحديد جميع الأفراد كـ "حاضر".');
+            renderAttendanceList();
+        }
+
+        // --- التقارير ---
+        async function renderDailyReport() {
+            const container = document.getElementById('daily-report-container');
+            container.innerHTML = '<p class="loading-indicator"><span class="loading-spinner"></span> جاري إنشاء التقرير...</p>';
+            
+            try {
+                const personnel = await dbAction(STORES.PERSONNEL, 'readonly', store => store.getAll());
+                const today = new Date().toISOString().split('T')[0];
+                const allAttendance = await dbAction(STORES.ATTENDANCE, 'readonly', store => store.getAll());
+                const attendanceTodayMap = new Map(allAttendance.filter(a => a.date === today).map(a => [a.personnelId, a.status]));
+
+                const stats = { total: personnel.length, present: 0, absent: 0, sick: 0, rest: 0, mission: 0, leave: 0, training: 0, byCompany: {} };
+                personnel.forEach(p => {
+                    const status = attendanceTodayMap.get(p.id) || 'غائب';
+                    const company = p.company || 'غير محددة';
+                    if (!stats.byCompany[company]) stats.byCompany[company] = { total: 0, present: 0, absent: 0, sick: 0, rest: 0, mission: 0, leave: 0, training: 0 };
+                    stats.byCompany[company].total++;
+                    switch (status) {
+                        case 'حاضر': stats.present++; stats.byCompany[company].present++; break;
+                        case 'مريض': stats.sick++; stats.byCompany[company].sick++; break;
+                        case 'راحة': stats.rest++; stats.byCompany[company].rest++; break;
+                        case 'مهمة': stats.mission++; stats.byCompany[company].mission++; break;
+                        case 'إجازة': stats.leave++; stats.byCompany[company].leave++; break;
+                        case 'تدريب/دورة': stats.training++; stats.byCompany[company].training++; break;
+                        default: stats.absent++; stats.byCompany[company].absent++; break;
+                    }
+                });
+
+                const now = new Date();
+                const todayFormattedDate = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+                const todayFormattedTime = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+                let reportHTML = `
+                    <h2 style="text-align:center;">بسم الله الرحمن الرحيم</h2>
+                    <h3 style="text-align:center; margin-top: 15px;">تقرير الموقف اليومي للكتيبة</h3>
+                    <p style="text-align:center;"><strong>التاريخ: ${todayFormattedDate}</strong></p>
+                    <p style="text-align:center;"><strong>الوقت: ${todayFormattedTime}</strong></p>
+                    <hr style="margin: 25px 0; border-color: var(--border-color);">
+                    <h4><u>أولاً: الموقف الإجمالي للكتيبة</u></h4>
+                    <ul style="list-style-type: none; padding-right: 25px; margin-top: 15px;">
+                        <li><strong>إجمالي القوة:</strong> ${stats.total} فرد</li>
+                        <li><strong>الموجود حالياً:</strong> ${stats.present} فرد</li>
+                        <li><strong>المتغيبون:</strong> ${stats.absent} فرد</li>
+                        <li><strong>الحالات الخاصة:</strong></li>
+                        <ul style="list-style-type: disc; padding-right: 35px;">
+                            <li><strong>المرضى:</strong> ${stats.sick} فرد</li>
+                            <li><strong>في راحة:</strong> ${stats.rest} فرد</li>
+                            <li><strong>في مهمة رسمية:</strong> ${stats.mission} فرد</li>
+                            <li><strong>في إجازة:</strong> ${stats.leave} فرد</li>
+                            <li><strong>في تدريب/دورة:</strong> ${stats.training} فرد</li>
+                        </ul>
+                    </ul>
+                    <hr style="margin: 25px 0; border-color: var(--border-color);">
+                    <h4><u>ثانياً: تفصيل الموقف حسب السرايا</u></h4>
+                `;
+
+                reportHTML += '<div class="table-responsive" style="margin-top: 20px;"><table dir="rtl"><thead><tr><th>السرية</th><th>القوة</th><th>الموجود</th><th>الغياب</th><th>المرضى</th><th>راحة</th><th>مهمة</th><th>إجازة</th><th>تدريب</th></tr></thead><tbody>';
+                for (const companyName in stats.byCompany) {
+                    const c = stats.byCompany[companyName];
+                    reportHTML += `
+                        <tr>
+                            <td>${companyName}</td>
+                            <td>${c.total}</td>
+                            <td>${c.present}</td>
+                            <td>${c.absent}</td>
+                            <td>${c.sick}</td>
+                            <td>${c.rest}</td>
+                            <td>${c.mission}</td>
+                            <td>${c.leave}</td>
+                            <td>${c.training}</td>
+                        </tr>
+                    `;
+                }
+                reportHTML += '</tbody></table></div>';
+                reportHTML += `<br><p style="margin-top: 25px;"><strong>ملاحظة:</strong> هذا التقرير يعكس حالات الأفراد المسجلة لليوم ${todayFormattedDate}.</p>`;
+
+                container.innerHTML = reportHTML;
+            } catch (error) {
+                container.innerHTML = '<p class="error-message" style="text-align: center;">خطأ في إنشاء التقرير اليومي.</p>';
+                console.error("Daily report render error:", error);
+            }
+        }
+
+        // --- التصاريح ---
+        async function loadPersonnelForPermits() {
+            const select = document.getElementById('permit-personnel-select');
+            select.innerHTML = '<option value="">-- --</option><option disabled>جاري تحميل الأفراد...</option>';
+            try {
+                const personnel = await dbAction(STORES.PERSONNEL, 'readonly', store => store.getAll());
+                select.innerHTML = '<option value="">-- اختر الفرد --</option>';
+                personnel.forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = p.id;
+                    option.textContent = `${p.rank || '---'} / ${p.name || '---'} - ${p.militaryNumber || '---'}`;
+                    option.dataset.personnel = btoa(JSON.stringify(p));
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                select.innerHTML = '<option style="color: var(--danger-color);">-- فشل تحميل الأفراد --</option>';
+                console.error("Error loading personnel for permits:", error);
+            }
+        }
+        
+        function generatePermitTemplate() {
+            const type = document.getElementById('permit-type').value;
+            const select = document.getElementById('permit-personnel-select');
+            const preview = document.getElementById('permit-preview');
+
+            if (!type || !select.value) {
+                preview.innerHTML = "<p style='color: var(--accent-color); text-align: center; font-size: 1.2em;'>اختر نوع التصريح والفرد لعرض النموذج...</p>";
+                return;
+            }
+
+            const selectedOption = select.options[select.selectedIndex];
+            let p = null;
+            try {
+                p = JSON.parse(atob(selectedOption.dataset.personnel));
+            } catch (e) {
+                preview.innerHTML = "<p class='error-message' style='text-align: center;'>خطأ في تحميل بيانات الفرد.</p>";
+                return;
+            }
+
+            const now = new Date();
+            const todayFormattedDate = now.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+            const todayFormattedTime = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            
+            let template = '';
+            const filler = `<span style="font-weight: bold; color: var(--info-color); border-bottom: 1px dotted var(--info-color); cursor: text;">[.......]</span>`;
+
+            template = `
+                <h2 style="text-align:center; margin-bottom: 30px;">تصريح ${document.getElementById('permit-type').options[document.getElementById('permit-type').selectedIndex].text}</h2>
+                <p style="text-align: right;"><strong>بسم الله الرحمن الرحيم</strong></p>
+                <p style="text-align: right; margin-top: 15px;">التاريخ: ${todayFormattedDate} - الوقت: ${todayFormattedTime}</p>
+                <hr style="margin: 25px 0; border-color: var(--border-color);">
+                <p style="text-align: right; margin-bottom: 15px;">يُصرح لـ: <strong>${p.rank || '---'} / ${p.name || '---'}</strong></p>
+                <p style="text-align: right; margin-bottom: 15px;">رقمه العسكري: <strong>${p.militaryNumber || '---'}</strong>، من منسوبي السرية: <strong>${p.company || '---'}</strong>.</p>
+            `;
+
+            switch (type) {
+                case 'raha': template += `<p>بأخذ راحة لمدة ${filler} يومًا، تبدأ من تاريخ ${filler} وتنتهي بتاريخ ${filler}.</p><p style="margin-top: 15px;">ملاحظات: ${filler}</p>`; break;
+                case 'mabeet': template += `<p>بالمبيت خارج الوحدة لليلة ${filler} الموافق ${filler} على أن يكون متواجدًا في تمام الساعة ${filler} صباحًا من يوم ${filler}.</p><p style="margin-top: 15px;">ملاحظات: ${filler}</p>`; break;
+                case 'mohema': template += `<p>بالتوجه إلى ${filler} لإنجاز مهمة رسمية وهي ${filler}.</p><p style="margin-top: 15px;">وذلك اعتباراً من تاريخ ${filler} ولمدة ${filler} يومًا.</p>`; break;
+                case 'khurooj': template += `<p>بالخروج لظرف طارئ لمدة ${filler} ساعة/أيام، على أن يعود قبل الساعة ${filler} من تاريخ ${filler}.</p><p style="margin-top: 15px;">السبب: ${filler}</p>`; break;
+                case 'medical': template += `<p>بأخذ إجازة مرضية لمدة ${filler} يومًا، تبدأ من تاريخ ${filler} وتنتهي بتاريخ ${filler}.</p><p style="margin-top: 15px;">بناءً على التقرير الطبي رقم ${filler}.</p>`; break;
+                case 'training': template += `<p>بالالتحاق بدورة تدريبية في ${filler} اعتباراً من تاريخ ${filler} وحتى تاريخ ${filler}.</p>`; break;
+                default: preview.innerHTML = "<p style='text-align: center;'>اختر نوع التصريح...</p>"; return;
+            }
+
+            template += `<br><br><p style="text-align: left; margin-top: 40px; font-weight: bold;">الجهة المصدرة للتصريح:</p><p style="text-align: left; margin-top: 15px;">الاسم: ${filler}</p><p style="text-align: left;">التوقيع: ${filler}</p>`;
+            preview.innerHTML = template;
+        }
+
+        // --- التسليح ---
+        function showArmoryModal(item = null) {
+            const form = document.getElementById('armory-form');
+            form.reset();
+            document.getElementById('armory-id').value = item ? item.id : '';
+            if (item) {
+                 document.getElementById('armory-item-name').value = item.name || '';
+                 document.getElementById('armory-serial').value = item.serial || '';
+                 document.getElementById('armory-status').value = item.status || 'available';
+                 document.getElementById('armory-notes').value = item.notes || '';
+            }
+             loadPersonnelForArmory(item ? item.assignedTo : null);
+             document.getElementById('armory-modal').style.display = 'flex';
+        }
+
+        function hideArmoryModal() {
+             document.getElementById('armory-modal').style.display = 'none';
+        }
+        
+        async function loadPersonnelForArmory(selectedPersonnelId = null) {
+            const select = document.getElementById('armory-personnel-assign');
+            select.innerHTML = '<option value="">-- لا يوجد تسليم حالي --</option><option disabled>جاري تحميل...</option>';
+            try {
+                const personnel = await dbAction(STORES.PERSONNEL, 'readonly', store => store.getAll());
+                select.innerHTML = '<option value="">-- لا يوجد تسليم حالي --</option>';
+                personnel.forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = p.id;
+                    option.textContent = `${p.rank || ''} / ${p.name || ''}`;
+                    if (selectedPersonnelId === p.id) option.selected = true;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                select.innerHTML = '<option style="color: var(--danger-color);">-- فشل التحميل --</option>';
+                console.error("Error loading personnel for armory:", error);
+            }
+        }
+        
+        async function saveArmoryItem(e) {
+             e.preventDefault();
+             const id = document.getElementById('armory-id').value || `a_${Date.now()}`;
+             const itemData = { id, name: document.getElementById('armory-item-name').value, serial: document.getElementById('armory-serial').value, status: document.getElementById('armory-status').value, assignedTo: document.getElementById('armory-personnel-assign').value || null, notes: document.getElementById('armory-notes').value };
+             try {
+                await dbAction(STORES.ARMORY, 'readwrite', (store) => store.put(itemData));
+                alert('تم حفظ العهدة بنجاح.');
+                hideArmoryModal();
+                renderArmoryList();
+             } catch (error) {
+                console.error("خطأ في حفظ العهدة:", error);
+                alert("فشل حفظ العهدة.");
+             }
+        }
+
+        async function renderArmoryList() {
+            const tbody = document.querySelector('#armory-table tbody');
+            tbody.innerHTML = '<tr><td colspan="6"><p class="loading-indicator"><span class="loading-spinner"></span> جاري تحميل العهد...</p></td></tr>';
+            
+            try {
+                const armory = await dbAction(STORES.ARMORY, 'readonly', store => store.getAll());
+                const personnel = await dbAction(STORES.PERSONNEL, 'readonly', store => store.getAll());
+                const personnelMap = new Map(personnel.map(p => [p.id, `${p.rank || ''} / ${p.name || ''}`]));
+
+                if (armory.length === 0) {
+                     tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">لا توجد عهد مسجلة.</td></tr>';
+                     return;
+                }
+
+                let html = '';
+                armory.forEach(item => {
+                    const assignedToName = item.assignedTo ? (personnelMap.get(item.assignedTo) || 'فرد غير معروف') : 'غير مُسَلَّمة';
+                    const statusText = { available: 'متوفرة', assigned: 'مُسَلَّمة', maintenance: 'صيانة', damaged: 'تالفة' }[item.status] || item.status;
+                    html += `
+                        <tr>
+                            <td>${item.name || '---'}</td>
+                            <td>${item.serial || '---'}</td>
+                            <td>${statusText}</td>
+                            <td>${assignedToName}</td>
+                            <td>${item.notes || 'لا يوجد'}</td>
+                            <td class="no-print">
+                                <div style="display:flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end;">
+                                    <button class="button" style="padding: 10px 15px; font-size: 1em; margin: 0;" onclick="App.showArmoryModal(JSON.parse(atob('${btoa(JSON.stringify(item))}')))">تعديل</button>
+                                    <button class="button button-danger" style="padding: 10px 15px; font-size: 1em; margin: 0;" onclick="App.deleteArmoryItem('${item.id}')">حذف</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+            } catch (error) {
+                tbody.innerHTML = '<tr><td colspan="6" class="error-message" style="text-align: center;">خطأ في تحميل قائمة العهد.</td></tr>';
+                console.error("Armory list render error:", error);
+            }
+        }
+
+        async function deleteArmoryItem(id) {
+             if (confirm('هل أنت متأكد من حذف هذه العهدة؟')) {
+                 try {
+                     await dbAction(STORES.ARMORY, 'readwrite', (store) => store.delete(id));
+                     alert('تم حذف العهدة بنجاح.');
+                     renderArmoryList();
+                 } catch (error) {
+                    console.error("خطأ في حذف العهدة:", error);
+                    alert("فشل حذف العهدة.");
+                 }
+             }
+        }
+        
+        // --- المدونة اليدوية ---
+        function saveManualNotes() {
+            const text = document.getElementById('manual-notes-area').value;
+            dbAction(STORES.SETTINGS, 'readwrite', (store) => {
+                store.put({ id: 'manualNotes', value: text });
+            });
+        }
+        
+        async function loadManualNotes() {
+             const data = await dbAction(STORES.SETTINGS, 'readonly', store => store.get('manualNotes'));
+             document.getElementById('manual-notes-area').value = data ? data.value : '';
+        }
+
+        // --- الإعدادات والمظهر ---
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const theme = document.body.classList.contains('light-mode') ? 'light' : 'dark';
+            dbAction(STORES.SETTINGS, 'readwrite', (store) => {
+                store.put({ id: 'theme', value: theme });
+            });
+        }
+
+        function toggleFontSizePanel() {
+            document.getElementById('font-size-panel').classList.toggle('active');
+        }
+
+        function changeFontSize(e) {
+            const newSize = `${e.target.value}px`;
+            document.documentElement.style.setProperty('--font-size-base', newSize);
+            dbAction(STORES.SETTINGS, 'readwrite', (store) => {
+                store.put({ id: 'fontSize', value: newSize });
+            });
+        }
+        
+        async function loadAndApplySettings() {
+             try {
+                const settings = await dbAction(STORES.SETTINGS, 'readonly', store => store.getAll());
+                const settingsMap = new Map(settings.map(s => [s.id, s.value]));
+                 
+                if (settingsMap.get('theme') === 'light') {
+                    document.body.classList.add('light-mode');
+                }
+                const fontSize = settingsMap.get('fontSize');
+                if (fontSize) {
+                    document.documentElement.style.setProperty('--font-size-base', fontSize);
+                    document.getElementById('font-size-control').value = parseInt(fontSize);
+                }
+             } catch (error) {
+                 console.error("Error loading settings:", error);
+             }
+        }
+        
+        // --- النسخ الاحتياطي والاستعادة ---
+        async function backupData() {
+            if (!confirm('سيتم إنشاء ملف يحتوي على جميع بياناتك. احتفظ به في مكان آمن. هل تريد المتابعة؟')) return;
+
+            const backup = {};
+            try {
+                for (const storeName of Object.values(STORES)) {
+                    backup[storeName] = await dbAction(storeName, 'readonly', store => store.getAll());
+                }
+                
+                const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `battalion_backup_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                alert('تم حفظ النسخة الاحتياطية بنجاح في مجلد التنزيلات.');
+            } catch (error) {
+                console.error("خطأ في إنشاء النسخة الاحتياطية:", error);
+                alert("فشل إنشاء النسخة الاحتياطية.");
+            }
+        }
+
+        function restoreData(event) {
+            if (!confirm('تحذير: سيتم مسح جميع البيانات الحالية واستبدالها بالبيانات الموجودة في الملف. هل أنت متأكد؟')) {
+                 event.target.value = ''; // مسح قيمة حقل الملف إذا ألغى المستخدم
+                 return;
+            }
+            
+            const file = event.target.files[0];
+            if (!file) { alert('الرجاء اختيار ملف النسخة الاحتياطية.'); return; }
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const backup = JSON.parse(e.target.result);
+                    
+                    if (db) {
+                        db.close();
+                        db = null;
+                    }
+
+                    await new Promise((resolve, reject) => {
+                        const deleteRequest = indexedDB.deleteDatabase(DB_NAME);
+                        deleteRequest.onsuccess = () => resolve();
+                        deleteRequest.onerror = (err) => reject(err);
+                        deleteRequest.onblocked = () => {
+                            alert('الرجاء إغلاق جميع نوافذ التطبيق ثم المحاولة مرة أخرى.');
+                            reject('Blocked');
+                        };
+                    });
+
+                    await initDB();
+
+                    for (const storeName of Object.keys(backup)) {
+                        if (STORES[storeName.toUpperCase()] && Array.isArray(backup[storeName])) {
+                             await dbAction(storeName, 'readwrite', (store) => {
+                                backup[storeName].forEach(item => {
+                                    store.put(item);
+                                });
+                            });
+                        }
+                    }
+                    alert('تمت استعادة البيانات بنجاح! سيتم تحديث الصفحة.');
+                    location.reload();
+                } catch (err) {
+                    alert('حدث خطأ أثناء استعادة البيانات. تأكد من أن الملف صحيح.');
+                    console.error("Restore data error:", err);
+                    location.reload(); // إعادة التحميل حتى لو فشل
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+        
+        // --- وظيفة البحث الرئيسية ---
+        function handleMainSearch(e) {
+             const searchTerm = e.target.value;
+             const activePageId = document.querySelector('.page.active').id;
+
+             if (activePageId === 'personnel-page') {
+                renderPersonnelList(searchTerm);
+             } else if (searchTerm.length > 0) {
+                 navigateTo('personnel-page');
+                 setTimeout(() => {
+                     document.getElementById('main-search-bar').value = searchTerm;
+                     document.getElementById('main-search-bar').focus();
+                     renderPersonnelList(searchTerm)
+                 }, 100); 
+             }
+        }
+
+        // --- وظيفة تبديل القائمة الجانبية (للموبايل) ---
+        function toggleSidebar() {
+            const sidebar = document.getElementById('app-sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+            sidebar.classList.toggle('active');
+            overlay.style.display = sidebar.classList.contains('active') ? 'block' : 'none';
+        }
+
+        // --- إرجاع الوظائف العامة ---
+        return {
+            init, navigateTo, showPersonnelModal, hidePersonnelModal, deletePersonnel,
+            updateAttendance, markAllAsPresent, shareElementAsImage, copyElementText,
+            generatePermitTemplate, showArmoryModal, hideArmoryModal, deleteArmoryItem,
+            backupData, copyPersonnelInfo, printElement, toggleSidebar
+        };
+    })();
+
+    // --- بدء تشغيل التطبيق عند تحميل الصفحة ---
+    document.addEventListener('DOMContentLoaded', App.init);
+
+    </script>
+</body>
+</html>
